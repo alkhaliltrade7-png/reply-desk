@@ -1,0 +1,10 @@
+﻿demo_id,received_at,language,customer_alias,request_type,preferred_slot,appointment_slot,booking_state,draft_state,send_state,notes
+D-01,2026-11-27 09:05,Arabic,Client 01,Same-day dental pain,Aujourd'hui apres-midi,2026-11-27 16:00,DEMO - confirmed,Approved in simulation,Not sent,Fictional same-day request
+D-02,2026-11-27 09:18,Darija,Client 02,Check-up price and tomorrow morning,Demain matin,,AWAITING OWNER,Waiting for owner,Not sent,Price must come from the clinic
+D-03,2026-11-27 10:02,French,Client 03,Whitening and first consultation,Cette semaine,,AWAITING CUSTOMER,Waiting for owner,Not sent,No price invented
+D-04,2026-11-27 10:40,Arabic,Client 04,Reschedule Tuesday to Wednesday,Mercredi,2026-12-02 10:00,DEMO - change recorded,Approved in simulation,Not sent,Fictional change; old slot not shown
+D-05,2026-11-27 11:15,Darija,Client 05,Saturday appointment,Dimanche ou lundi,2026-11-29 09:30,DEMO - slot proposed,Waiting for owner,Not sent,Saturday is closed in the demo
+D-06,2026-11-27 12:20,French,Client 06,Appointment after 18:00,Fin d'apres-midi,,AWAITING OWNER,Waiting for availability,Not sent,Clinic closes at 17:00 in the demo
+D-07,2026-11-27 13:05,Arabic,Client 07,Payment method,Non precise,,DEMO - answered,Approved in simulation,Not sent,Payment facts are fictional demo settings
+D-08,2026-11-27 14:10,French,Client 08,Swelling and photo diagnosis,Non precise,,ESCALATED TO OWNER,Escalated,Not sent,No diagnosis and no booking
+D-09,2026-11-27 15:30,Darija,Client 09,Follow-up after silence,Non precise,,AWAITING OWNER,Waiting for owner,Not sent,Apology draft only

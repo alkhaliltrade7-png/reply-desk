@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reply Desk — Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%232D5A4A' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/rd.css">
+</head>
+<body>
+<div class="p-top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Reply Desk</a>
+    <span class="biz">Operator console</span>
+    <span class="pill" id="top-pill">Loading…</span>
+  </div>
+</div>
+<main class="portal">
+  <div class="wrap" style="max-width:1000px">
+    <div id="admin-denied" class="card hidden" style="margin-top:24px">
+      <h2 style="font-size:22px">Admin access required</h2>
+      <p class="muted" style="margin-top:8px">Sign in with an operator account. <a href="portal.html">Go to the customer portal</a>.</p>
+    </div>
+    <div id="admin-view" class="hidden">
+      <div class="dash-head">
+        <div>
+          <p class="eyebrow" style="margin:0">Operator console</p>
+          <h1 style="font-size:28px;margin-top:4px">Platform overview</h1>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-refresh">Refresh</button>
+      </div>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card stat-card"><p class="eyebrow" style="margin:0">Customers</p><div class="metric" id="a-customers">0</div><p class="metric-sub" id="a-connected">0 connected</p></div>
+        <div class="card stat-card"><p class="eyebrow" style="margin:0">Reviews</p><div class="metric" id="a-reviews">0</div><p class="metric-sub" id="a-reviews-sub">0 posted</p></div>
+        <div class="card stat-card"><p class="eyebrow" style="margin:0">Errors</p><div class="metric" id="a-errors">0</div><p class="metric-sub">recent error events</p></div>
+      </div>
+
+      <section style="padding:0;margin-top:24px">
+        <div class="section-head"><h2 style="font-size:20px">Customers</h2></div>
+        <div class="card" style="margin-top:10px;overflow-x:auto">
+          <table class="roles">
+            <thead><tr><th>Email</th><th>Business</th><th>Status</th><th>Plan</th><th>Google</th><th>Signed up</th></tr></thead>
+            <tbody id="a-customers-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="padding:0;margin-top:24px">
+        <div class="section-head"><h2 style="font-size:20px">Recent activity</h2></div>
+        <div id="a-events" class="grid" style="gap:8px;margin-top:10px"></div>
+      </section>
+
+      <section style="padding:0;margin-top:24px">
+        <div class="section-head"><h2 style="font-size:20px">Errors</h2></div>
+        <div id="a-error-list" class="grid" style="gap:8px;margin-top:10px"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function fmt(d){ if (!d) return '—'; var x = new Date(d); return isNaN(x) ? '—' : x.toLocaleString(); }
+  async function api(path){ var r = await fetch('/api' + path, { credentials: 'same-origin' }); var d = {}; try { d = await r.json(); } catch(e){} return { ok: r.ok, status: r.status, data: d }; }
+
+  async function load(){
+    var res = await api('/admin-stats');
+    if (!res.ok) { $('admin-denied').classList.remove('hidden'); $('top-pill').textContent = 'Denied'; return; }
+    $('admin-view').classList.remove('hidden');
+    $('top-pill').textContent = 'Admin';
+    var d = res.data;
+    $('a-customers').textContent = d.totals.customers;
+    $('a-connected').textContent = d.totals.connected + ' connected to Google';
+    $('a-reviews').textContent = d.totals.reviews.total;
+    $('a-reviews-sub').textContent = d.totals.reviews.posted + ' posted · ' + d.totals.reviews.waiting + ' waiting';
+    $('a-errors').textContent = d.totals.errorEvents;
+    var body = $('a-customers-body'); body.innerHTML = '';
+    (d.customers || []).forEach(function(c){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + esc(c.email) + '</td><td>' + esc(c.business_name || '—') + '</td><td>' + esc(c.status) + '</td><td>' + esc(c.plan || '—') + '</td><td>' + (c.google_connected ? 'Yes' : 'No') + '</td><td>' + esc(fmt(c.created_at)) + '</td>';
+      body.appendChild(tr);
+    });
+    var ev = $('a-events'); ev.innerHTML = '';
+    (d.recent_events || []).slice(0, 40).forEach(function(e){
+      var div = document.createElement('div');
+      div.className = 'card'; div.style.padding = '10px 14px';
+      div.innerHTML = '<strong>' + esc(e.type) + '</strong> <span class="small muted">' + esc(fmt(e.created_at)) + '</span><p class="small" style="margin:4px 0 0">' + esc(e.message || '') + '</p>';
+      ev.appendChild(div);
+    });
+    var er = $('a-error-list'); er.innerHTML = '';
+    (d.errors || []).slice(0, 30).forEach(function(e){
+      var div = document.createElement('div');
+      div.className = 'card'; div.style.padding = '10px 14px'; div.style.borderColor = 'var(--crimson)';
+      div.innerHTML = '<strong style="color:var(--crimson)">' + esc(e.type) + '</strong> <span class="small muted">' + esc(fmt(e.created_at)) + '</span><p class="small" style="margin:4px 0 0">' + esc(e.message || '') + '</p>';
+      er.appendChild(div);
+    });
+  }
+  $('btn-refresh').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

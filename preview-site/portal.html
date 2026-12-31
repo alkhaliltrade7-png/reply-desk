@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reply Desk — Customer portal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%232D5A4A' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/rd.css">
+</head>
+<body>
+<div class="p-top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Reply Desk</a>
+    <span class="biz" id="top-biz">Customer portal</span>
+    <span class="pill" id="top-pill">Loading…</span>
+  </div>
+</div>
+
+<!-- AUTH VIEW -->
+<main class="portal" id="auth-view">
+  <div class="wrap" style="max-width:440px">
+    <div class="card" style="margin-top:32px">
+      <h2 style="font-size:26px" id="auth-title">Sign in to Reply Desk</h2>
+      <p class="muted small" id="auth-sub">Use the email you signed up with.</p>
+      <div class="field">
+        <label for="auth-email">Email</label>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="you@yourcafe.com">
+      </div>
+      <div class="field">
+        <label for="auth-password">Password</label>
+        <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+      </div>
+      <div class="field hidden" id="auth-biz-field">
+        <label for="auth-biz">Business name</label>
+        <input id="auth-biz" type="text" autocomplete="organization" placeholder="e.g. Harbour Bistro">
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn btn-primary btn-block" id="auth-submit">Sign in</button>
+      </div>
+      <p class="error hidden" id="auth-error"></p>
+      <p class="small muted" style="margin-top:14px;text-align:center">
+        <span id="auth-switch-text">New to Reply Desk?</span>
+        <a href="#" id="auth-switch">Create an account</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<!-- DASHBOARD VIEW -->
+<main class="portal hidden" id="dash-view">
+  <div class="wrap" style="max-width:1000px">
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow" style="margin:0">Dashboard</p>
+        <h1 style="font-size:28px;margin-top:4px" id="dash-title">Your reviews</h1>
+      </div>
+      <div class="dash-head-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-sync">Sync reviews</button>
+        <button class="btn btn-ghost btn-sm" id="btn-logout">Sign out</button>
+      </div>
+    </div>
+
+    <div id="connect-banner" class="banner hidden">
+      <div>
+        <strong>Connect your Google Business Profile to start.</strong>
+        <p class="small muted" style="margin:4px 0 0">You'll be asked to sign in with Google and choose the account that manages your business. Reply Desk requests Manager-level review access only.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btn-connect">Connect Google</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card stat-card">
+        <p class="eyebrow" style="margin:0">Unanswered reviews</p>
+        <div class="metric" id="stat-unanswered">0%</div>
+        <p class="metric-sub" id="stat-unanswered-sub">No reviews yet</p>
+      </div>
+      <div class="card stat-card">
+        <p class="eyebrow" style="margin:0">Awaiting your OK</p>
+        <div class="metric" id="stat-waiting">0</div>
+        <p class="metric-sub" id="stat-waiting-sub">One-tap approvals</p>
+      </div>
+      <div class="card stat-card">
+        <p class="eyebrow" style="margin:0">Replied</p>
+        <div class="metric" id="stat-posted">0</div>
+        <p class="metric-sub" id="stat-posted-sub">Published on Google</p>
+      </div>
+    </div>
+
+    <!-- QUEUE -->
+    <section style="padding:0;margin-top:24px">
+      <div class="section-head">
+        <h2 style="font-size:20px">Drafts awaiting your decision</h2>
+        <span class="pill warn" id="queue-count">0</span>
+      </div>
+      <div class="grid" id="queue" style="gap:12px;margin-top:10px"></div>
+      <div class="card center hidden" id="queue-empty">
+        <h3>You're all caught up.</h3>
+        <p class="muted" style="margin:6px 0 0">New drafts will appear here for your approval.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section style="padding:0;margin-top:24px">
+      <div class="card">
+        <h2 style="font-size:20px">Reply automation</h2>
+        <p class="muted small" style="margin:4px 0 8px">Controls which reviews get answered automatically. Changes save immediately.</p>
+        <div class="auto-row">
+          <div><h3>4–5★ reviews</h3><p>Answered automatically in your voice. On by default.</p></div>
+          <button class="switch" role="switch" aria-checked="true" aria-label="Auto reply to 4-5 star reviews" data-key="auto_45"></button>
+        </div>
+        <div class="auto-row">
+          <div><h3>3★ reviews</h3><p>Off by default. Turn on to auto-reply. Sensitive topics still held.</p></div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Auto reply to 3 star reviews" data-key="auto_3"></button>
+        </div>
+        <div class="auto-row">
+          <div><h3>2★ reviews</h3><p>Off by default. Turn on to auto-reply. Sensitive topics still held.</p></div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="Auto reply to 2 star reviews" data-key="auto_2"></button>
+        </div>
+        <div class="auto-row">
+          <div><h3>1★ &amp; sensitive topics</h3><p>Always held for your OK. Never auto-posted.</p></div>
+          <button class="switch" role="switch" aria-checked="false" aria-label="1 star reviews are always manual" disabled></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLISHED -->
+    <section style="padding:0;margin-top:24px">
+      <div class="section-head"><h2 style="font-size:20px">Published replies</h2></div>
+      <div id="published" class="grid" style="gap:10px;margin-top:10px"></div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { mode: 'login', me: null, data: null };
+
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  async function api(path, opts){
+    opts = opts || {};
+    var res = await fetch('/api' + path, {
+      method: opts.method || 'GET',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {}),
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      credentials: 'same-origin'
+    });
+    var data = null; try { data = await res.json(); } catch(e){ data = {}; }
+    return { ok: res.ok, status: res.status, data: data };
+  }
+
+  function setAuthMode(mode){
+    state.mode = mode;
+    var isSignup = mode === 'signup';
+    $('auth-title').textContent = isSignup ? 'Create your Reply Desk account' : 'Sign in to Reply Desk';
+    $('auth-sub').textContent = isSignup ? 'Start replying to Google reviews in minutes.' : 'Use the email you signed up with.';
+    $('auth-biz-field').classList.toggle('hidden', !isSignup);
+    $('auth-submit').textContent = isSignup ? 'Create account' : 'Sign in';
+    $('auth-switch-text').textContent = isSignup ? 'Already have an account?' : 'New to Reply Desk?';
+    $('auth-switch').textContent = isSignup ? 'Sign in' : 'Create an account';
+    $('auth-password').autocomplete = isSignup ? 'new-password' : 'current-password';
+    $('auth-error').classList.add('hidden');
+  }
+
+  function showAuth(){ $('auth-view').classList.remove('hidden'); $('dash-view').classList.add('hidden'); $('top-pill').textContent = 'Not signed in'; }
+
+  function renderStats(d){
+    var s = d.stats || {};
+    $('stat-unanswered').textContent = (s.unansweredPct || 0) + '%';
+    $('stat-unanswered-sub').textContent = s.total ? (s.unanswered + ' of ' + s.total + ' reviews need a reply') : 'No reviews synced yet';
+    $('stat-waiting').textContent = s.waiting || 0;
+    $('stat-waiting-sub').textContent = (s.waiting || 0) === 1 ? 'One-tap approval ready' : 'One-tap approvals ready';
+    $('stat-posted').textContent = s.posted || 0;
+    $('stat-posted-sub').textContent = s.total ? ('of ' + s.total + ' reviews') : 'Published on Google';
+    $('queue-count').textContent = s.waiting || 0;
+    $('queue-count').classList.toggle('hidden', !s.waiting);
+  }
+
+  function stars(n){
+    var full = '★'.repeat(n), empty = '☆'.repeat(5 - n);
+    return '<span class="stars">' + full + empty + '</span>';
+  }
+
+  function renderQueue(d){
+    var q = $('queue'), list = d.queue || [];
+    q.innerHTML = '';
+    $('queue-empty').classList.toggle('hidden', list.length > 0);
+    list.forEach(function(r){
+      var el = document.createElement('div');
+      el.className = 'queue-item';
+      el.innerHTML =
+        '<div class="bar before"></div>' +
+        '<div class="pad">' +
+          '<div class="q-head"><strong></strong><span class="q-stars"></span></div>' +
+          '<p class="bubble q-text"></p>' +
+          '<div class="stack-note">Reply Desk drafted</div>' +
+          '<textarea class="q-reply" aria-label="Draft reply"></textarea>' +
+          '<div class="actions">' +
+            '<button class="btn btn-primary btn-sm q-approve">Approve &amp; post</button>' +
+            '<button class="btn btn-ghost btn-sm q-skip">Skip</button>' +
+          '</div>' +
+        '</div>';
+      el.querySelector('strong').textContent = r.reviewer_name || 'A guest';
+      el.querySelector('.q-stars').innerHTML = stars(r.stars);
+      el.querySelector('.q-text').textContent = r.review_text || '(no text)';
+      var ta = el.querySelector('.q-reply'); ta.value = r.draft_reply || '';
+      var approveBtn = el.querySelector('.q-approve');
+      var skipBtn = el.querySelector('.q-skip');
+      approveBtn.addEventListener('click', async function(){
+        approveBtn.disabled = true; approveBtn.textContent = 'Posting…';
+        var res = await api('/approve', { method: 'POST', body: { review_id: r.id, action: 'approve', reply: ta.value } });
+        if (res.ok) { toast('Reply posted to Google'); loadDashboard(); }
+        else { approveBtn.disabled = false; approveBtn.textContent = 'Approve & post'; toast('Could not post: ' + (res.data.error || 'error')); }
+      });
+      skipBtn.addEventListener('click', async function(){
+        skipBtn.disabled = true;
+        var res = await api('/approve', { method: 'POST', body: { review_id: r.id, action: 'skip' } });
+        if (res.ok) { toast('Skipped'); loadDashboard(); }
+        else { skipBtn.disabled = false; toast('Could not skip'); }
+      });
+      q.appendChild(el);
+    });
+  }
+
+  function renderSettings(d){
+    var s = d.settings || {};
+    document.querySelectorAll('.switch[data-key]').forEach(function(sw){
+      sw.setAttribute('aria-checked', s[sw.dataset.key] ? 'true' : 'false');
+    });
+  }
+
+  function renderPublished(d){
+    var p = $('published'), list = d.published || [];
+    p.innerHTML = '';
+    if (!list.length) { p.innerHTML = '<p class="muted small">No published replies yet.</p>'; return; }
+    list.forEach(function(r){
+      var el = document.createElement('div');
+      el.className = 'card';
+      el.style.padding = '14px 16px';
+      el.innerHTML = '<div class="q-head"><strong></strong><span></span></div><p class="bubble reply" style="margin:8px 0 0"></p>';
+      el.querySelector('strong').textContent = r.reviewer_name || 'A guest';
+      el.querySelector('.q-head span').innerHTML = stars(r.stars);
+      el.querySelector('.bubble').textContent = r.posted_reply || '';
+      p.appendChild(el);
+    });
+  }
+
+  async function loadDashboard(){
+    var me = await api('/me');
+    if (!me.ok) { showAuth(); return; }
+    state.me = me.data.customer;
+    var d = await api('/portal-data');
+    if (!d.ok) { showAuth(); return; }
+    state.data = d.data;
+    $('auth-view').classList.add('hidden');
+    $('dash-view').classList.remove('hidden');
+    $('top-biz').textContent = state.me.business_name || state.me.email;
+    $('top-pill').textContent = state.me.role === 'admin' ? 'Admin' : (state.me.status || 'trial');
+    $('dash-title').textContent = 'Reviews for ' + (state.me.business_name || 'your business');
+    $('connect-banner').classList.toggle('hidden', Boolean(d.data.connected));
+    renderStats(d.data);
+    renderQueue(d.data);
+    renderSettings(d.data);
+    renderPublished(d.data);
+  }
+
+  // Auth events
+  $('auth-switch').addEventListener('click', function(e){
+    e.preventDefault();
+    setAuthMode(state.mode === 'login' ? 'signup' : 'login');
+  });
+  $('auth-submit').addEventListener('click', async function(){
+    var email = $('auth-email').value.trim();
+    var password = $('auth-password').value;
+    var biz = $('auth-biz').value.trim();
+    $('auth-error').classList.add('hidden');
+    if (!email || !password) { $('auth-error').textContent = 'Enter your email and password.'; $('auth-error').classList.remove('hidden'); return; }
+    $('auth-submit').disabled = true;
+    var path = state.mode === 'signup' ? '/auth-signup' : '/auth-login';
+    var body = state.mode === 'signup' ? { email: email, password: password, business_name: biz } : { email: email, password: password };
+    var res = await api(path, { method: 'POST', body: body });
+    $('auth-submit').disabled = false;
+    if (!res.ok) {
+      var map = { invalid_credentials: 'Wrong email or password.', email_already_registered: 'That email already has an account — sign in instead.', password_min_8_chars: 'Password must be at least 8 characters.', valid_email_required: 'Enter a valid email address.' };
+      $('auth-error').textContent = map[res.data.error] || (res.data.error || 'Something went wrong.');
+      $('auth-error').classList.remove('hidden');
+      return;
+    }
+    if (res.data.needs_confirmation) {
+      $('auth-error').textContent = 'Check your email to confirm your account, then sign in.';
+      $('auth-error').classList.remove('hidden');
+      return;
+    }
+    await loadDashboard();
+  });
+
+  $('btn-logout').addEventListener('click', async function(){
+    await api('/auth-logout', { method: 'POST' });
+    state.me = null; showAuth();
+  });
+
+  $('btn-sync').addEventListener('click', async function(){
+    var btn = this; btn.disabled = true; btn.textContent = 'Syncing…';
+    var res = await api('/sync', { method: 'POST' });
+    btn.disabled = false; btn.textContent = 'Sync reviews';
+    if (res.ok) { toast('Synced: ' + (res.data.imported || 0) + ' new review(s)'); loadDashboard(); }
+    else toast(res.data.error === 'no_locations' ? 'Connect Google Business Profile first.' : ('Sync failed: ' + (res.data.error || 'error')));
+  });
+
+  $('btn-connect').addEventListener('click', async function(){
+    var res = await api('/connect', { method: 'POST', body: {} });
+    if (res.ok && res.data.url) { window.location.href = res.data.url; }
+    else toast(res.data.message || ('Connect failed: ' + (res.data.error || 'error')));
+  });
+
+  document.querySelectorAll('.switch[data-key]').forEach(function(sw){
+    sw.addEventListener('click', async function(){
+      var key = sw.dataset.key;
+      var next = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', next ? 'true' : 'false');
+      var body = {}; body[key] = next;
+      var res = await api('/settings', { method: 'PATCH', body: body });
+      if (!res.ok) { sw.setAttribute('aria-checked', next ? 'false' : 'true'); toast('Could not save setting'); }
+      else toast('Saved');
+    });
+  });
+
+  loadDashboard();
+})();
+</script>
+</body>
+</html>

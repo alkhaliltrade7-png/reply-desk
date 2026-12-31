@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply Desk - Demande de demonstration</title>
+<meta name="description" content="Reply Desk prepare des brouillons de reponses en arabe, darija et francais. Demandez une demonstration de 15 minutes.">
+<style>
+  :root { --ink:#1c2430; --muted:#5b6675; --line:#dce1e8; --bg:#f6f8fb; --card:#ffffff; --accent:#0f6b4f; --accent-ink:#0b4f3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 56px; }
+  header h1 { font-size:1.7rem; line-height:1.25; margin:0 0 10px; }
+  header p.lede { color:var(--muted); font-size:1.05rem; margin:0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin:18px 0; }
+  .demo h2 { font-size:1.1rem; margin:0 0 8px; }
+  .demo p { margin:0 0 14px; color:var(--muted); }
+  .video-slot { border:1px dashed var(--line); border-radius:10px; padding:18px; text-align:center; color:var(--muted); font-size:.9rem; background:#fbfcfe; }
+  form .field { margin-bottom:16px; }
+  label { display:block; font-weight:600; margin-bottom:6px; font-size:.95rem; }
+  .req { color:var(--accent-ink); }
+  input[type=text], select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; font-size:1rem; background:#fff; }
+  .hint { font-size:.83rem; color:var(--muted); margin-top:4px; }
+  .consent { display:flex; gap:10px; align-items:flex-start; background:#f0f7f4; border:1px solid #cfe6dc; border-radius:10px; padding:14px; margin:18px 0; }
+  .consent input { margin-top:3px; width:18px; height:18px; flex:0 0 auto; }
+  .consent label { font-weight:500; font-size:.9rem; }
+  button { background:var(--accent); color:#fff; border:none; border-radius:9px; padding:13px 20px; font-size:1rem; font-weight:600; cursor:pointer; width:100%; }
+  button:hover { background:var(--accent-ink); }
+  .fine { font-size:.82rem; color:var(--muted); margin-top:16px; }
+  .status { display:none; margin-top:14px; padding:13px; border-radius:9px; font-size:.95rem; }
+  .status.ok { display:block; background:#e8f5ee; border:1px solid #bfe3cf; color:var(--accent-ink); }
+  .status.err { display:block; background:#fdecec; border:1px solid #f3c2c2; color:#8a1f1f; }
+  footer { margin-top:34px; font-size:.82rem; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Vos clients ecrivent. Vous gardez la decision.</h1>
+    <p class="lede">Reply Desk prepare des brouillons de reponses en arabe, darija et francais a partir des informations de votre entreprise. Une personne relit chaque reponse; vous la modifiez et l'envoyez depuis votre propre application WhatsApp Business. Aucun message client ne part automatiquement.</p>
+  </header>
+
+  <section class="card demo">
+    <h2>Regardez la demonstration fictive de 75 secondes.</h2>
+    <p>Elle montre le fonctionnement avec des exemples inventes, pas un client reel ni un resultat promis.</p>
+    <div class="video-slot">[ Emplacement de la video : demo/reply-desk-walkthrough.mp4 - a integrer au moment de la publication ]</div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.1rem;margin:0 0 14px;">Pour voir une demonstration de 15 minutes sur des exemples proches de votre activite, laissez une demande volontaire :</h2>
+    <form id="demoForm" novalidate>
+      <div class="field">
+        <label for="biz">Nom de l'entreprise <span class="req">*</span></label>
+        <input type="text" id="biz" name="business" required>
+      </div>
+      <div class="field">
+        <label for="wa">Numero WhatsApp professionnel ou nom d'utilisateur <span class="req">*</span></label>
+        <input type="text" id="wa" name="whatsapp" required>
+        <div class="hint">Le numero ou nom d'utilisateur auquel vous souhaitez etre contacte.</div>
+      </div>
+      <div class="field">
+        <label for="lang">Langue preferee</label>
+        <select id="lang" name="language">
+          <option value="arabe">Arabe</option>
+          <option value="darija">Darija</option>
+          <option value="francais" selected>Francais</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="type">Type de demandes recues (facultatif)</label>
+        <input type="text" id="type" name="requestType" placeholder="Ex. commandes, rendez-vous, devis...">
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="consent" name="consent" required>
+        <label for="consent"><strong>Consentir a etre contacte au sujet de cette demonstration :</strong><br>
+        « Je demande une demonstration de Reply Desk et j'accepte de recevoir les messages necessaires pour repondre a ma demande et organiser cette demonstration au numero ou nom d'utilisateur indique. Je peux retirer cet accord a tout moment. »</label>
+      </div>
+
+      <button type="submit">Demander ma demonstration de 15 minutes</button>
+
+      <div class="status" id="statusMsg" role="status"></div>
+
+      <p class="fine">Aucun paiement n'est demande avec ce formulaire. Aucune disponibilite, economie, augmentation de rendez-vous ou autre performance n'est garantie. Le consentement concerne uniquement la reponse a cette demande et l'organisation de la demonstration; il ne vaut pas inscription a des messages marketing.</p>
+    </form>
+  </section>
+
+  <footer>
+    <p><strong>Controleur / contact :</strong> [ identite du controleur et adresse de destination a confirmer avant publication ].</p>
+    <p><strong>Conservation :</strong> [ regle de conservation et de suppression a publier avant lancement ]. Les champs ci-dessus sont limites a ce qui est necessaire pour la demande.</p>
+    <p>Version locale non publiee - preparation pour la decision de lancement du 2026-12-23.</p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var form = document.getElementById("demoForm");
+    var statusMsg = document.getElementById("statusMsg");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var biz = document.getElementById("biz").value.trim();
+      var wa = document.getElementById("wa").value.trim();
+      var consent = document.getElementById("consent").checked;
+      if (!biz || !wa) {
+        statusMsg.className = "status err";
+        statusMsg.textContent = "Merci de renseigner le nom de l'entreprise et le numero WhatsApp ou nom d'utilisateur.";
+        return;
+      }
+      if (!consent) {
+        statusMsg.className = "status err";
+        statusMsg.textContent = "Le consentement est requis pour etre contacte au sujet de cette demonstration.";
+        return;
+      }
+      // No approved receiving endpoint is connected yet. This is a local readiness
+      // build: the request is validated and confirmed on-page, and the destination
+      // is marked as pending approval. Do not treat this as a live capture.
+      statusMsg.className = "status ok";
+      statusMsg.textContent = "Demande enregistree localement. La destination de reception sera connectee avant la publication." +
+        " Demande : " + biz + " (" + wa + ").";
+      form.reset();
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head><meta name="robots" content="noindex" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reply Desk — Every Google Review Answered. Zero Effort.</title>
+  <meta name="description" content="Done-for-you Google Business Profile review replies and monthly customer-insight reports. Start a 7-day free trial with $0 today and no credit card required. Trial clock starts only after Manager access is accepted." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060b12',
+            surface: '#0b1320',
+            elevated: '#101b2d',
+            emeraldA: '#10b981',
+            mint: '#34d399',
+            amberWarn: '#f59e0b',
+            roseSoft: '#f43f5e',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          boxShadow: {
+            'ring-glow': '0 0 56px -10px rgba(16, 185, 129, 0.35)',
+            'card-emerald': '0 0 42px -14px rgba(16, 185, 129, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #060b12;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .rd-border {
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .rd-card {
+      background-color: #0b1320;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .rd-card:hover {
+      border-color: rgba(148, 163, 184, 0.24);
+    }
+
+    .rd-elevated {
+      background-color: #101b2d;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .rd-card-emerald {
+      background: linear-gradient(180deg, rgba(16, 40, 34, 0.85) 0%, #0b1320 100%);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      box-shadow: 0 0 42px -14px rgba(16, 185, 129, 0.26);
+    }
+
+    /* Subtle hero ambience (emerald glow kept strictly behind the 100% ring) */
+    .hero-bg {
+      background: radial-gradient(45% 40% at 15% 10%, rgba(16, 185, 129, 0.06) 0%, rgba(6, 11, 18, 0) 70%);
+    }
+
+    /* Sliders */
+    input[type="range"].rd-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #1a2940;
+      outline: none;
+    }
+    input[type="range"].rd-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #34d399;
+      border: 3px solid #060b12;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"].rd-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #34d399;
+      border: 3px solid #060b12;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.45);
+      cursor: pointer;
+    }
+
+    /* Accordion */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+    .faq-item[data-open="true"] .faq-body {
+      max-height: 360px;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+    .faq-icon {
+      transition: transform 0.2s ease;
+    }
+
+    /* Smooth ring & bar transitions */
+    .ring-anim {
+      transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+    .bar-anim {
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Post-trial frosted blur overlay */
+    .stage-blur {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Hide mobile horizontal tab scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-in { animation: fadeSlide 0.22s ease; }
+
+    /* Custom subtle pulse dot */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .pulse-dot { animation: softPulse 2.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-obsidian text-[#f8fafc] antialiased selection:bg-mint/30 selection:text-white">
+
+  <!-- ======================================================================
+       CENTRAL CHECKOUT & AGENCY CONFIGURATION (Freemius No-Card Trial)
+       Each plan is set to 7 days trial with "Require Credit Card or PayPal" OFF.
+       The `?trial=true` query opens the checkout directly in free-trial mode.
+       Leave annual links "" so the annual toggle stays hidden until real links exist.
+  ======================================================================= -->
+  <script>
+    const CHECKOUT_CONFIG = {
+      brandName: "Reply Desk",
+      managerEmail: "alkhaliltrade7@gmail.com", // real inbox until a replydesk domain exists
+      supportEmail: "alkhaliltrade7@gmail.com", // product support email on Freemius
+      customerPortalUrl: "https://customers.freemius.com/store/24879", // Freemius customer portal
+      trialDays: 7,
+      freemiusLinks: {
+        monthly: {
+          starter: "https://checkout.freemius.com/product/51342/plan/91150/licenses/1/?trial=true",
+          growth:  "https://checkout.freemius.com/product/51342/plan/91151/licenses/1/?trial=true",
+          pro:     "https://checkout.freemius.com/product/51342/plan/91152/licenses/1/?trial=true"
+        },
+        annual: {
+          starter: "",
+          growth:  "",
+          pro:     ""
+        }
+      }
+    };
+  </script>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 rounded-xl border border-mint/40 bg-elevated px-4 py-3 text-sm font-medium text-white shadow-card-emerald backdrop-blur-md">
+    <svg class="h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Copied!</span>
+  </div>
+
+  <!-- ======================================================================
+       1. STICKY GLASS NAVBAR
+  ======================================================================= -->
+  <header class="sticky top-0 z-40 border-b border-slate-400/10 bg-obsidian/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand with mini SVG emerald progress ring -->
+      <a href="#" class="flex items-center gap-2.5" aria-label="Reply Desk home">
+        <span class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-surface rd-border">
+          <svg class="h-6 w-6 -rotate-90" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="3.5"></circle>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="87.96" stroke-dashoffset="0"></circle>
+          </svg>
+          <span class="absolute h-2 w-2 rounded-full bg-mint"></span>
+        </span>
+        <span class="text-base font-extrabold tracking-tight text-white">Reply Desk</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav aria-label="Main navigation" class="hidden items-center gap-6 text-sm font-medium text-slate-400 lg:flex">
+        <a href="#preview" class="transition hover:text-white">Preview</a>
+        <a href="#manager-access" class="transition hover:text-white">Manager Access</a>
+        <a href="#how-it-works" class="transition hover:text-white">How It Works</a>
+        <a href="#roi" class="transition hover:text-white">ROI</a>
+        <a href="#pricing" class="transition hover:text-white">Pricing</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
+      </nav>
+
+      <!-- Desktop right actions -->
+      <div class="hidden items-center gap-3 sm:flex">
+        <button id="open-portal-nav" class="rounded-xl px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-surface hover:text-white">
+          Customer Portal
+        </button>
+        <a href="#pricing" class="rounded-xl bg-emeraldA px-4 py-2 text-sm font-bold text-obsidian transition hover:bg-mint">
+          Start Free Trial
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="flex h-10 w-10 items-center justify-center rounded-xl bg-surface text-slate-200 rd-border sm:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-400/10 bg-surface px-4 py-4 sm:hidden">
+      <div class="flex flex-col gap-1.5 text-sm font-medium text-slate-300">
+        <a href="#preview" class="mobile-link rounded-lg px-3 py-2.5 hover:bg-elevated">Preview</a>
+        <a href="#manager-access" class="mobile-link rounded-lg px-3 py-2.5 hover:bg-elevated">Manager Access</a>
+        <a href="#how-it-works" class="mobile-link rounded-lg px-3 py-2.5 hover:bg-elevated">How It Works</a>
+        <a href="#roi" class="mobile-link rounded-lg px-3 py-2.5 hover:bg-elevated">ROI</a>
+        <a href="#pricing" class="mobile-link rounded-lg px-3 py-2.5 hover:bg-elevated">Pricing</a>
+        <a href="#faq" class="mobile-link rounded-lg px-3 py-2.5 hover:bg-elevated">FAQ</a>
+        <div class="mt-2 flex flex-col gap-2 pt-2 border-t border-slate-400/10">
+          <button id="open-portal-mobile" class="w-full rounded-xl py-2.5 text-center font-semibold text-white rd-border hover:bg-elevated">Customer Portal</button>
+          <a href="#pricing" class="mobile-link w-full rounded-xl bg-emeraldA py-2.5 text-center font-bold text-obsidian">Start Free Trial</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       2. HERO SECTION
+  ======================================================================= -->
+  <section class="hero-bg pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+
+      <!-- Left Copy -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-mint/30 bg-emeraldA/10 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wide text-mint sm:text-xs">
+          <span class="pulse-dot h-2 w-2 rounded-full bg-mint"></span>
+          NO CREDIT CARD REQUIRED · TRIAL STARTS AT MANAGER ACCESS
+        </div>
+
+        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+          Every Google review answered.
+          <span class="mt-1 block text-mint">Zero effort from your team.</span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          Tailored, natural human-sounding replies published within 24 hours — plus a simple monthly report of your top customer compliments &amp; complaints. Built for restaurants, cafes, clinics, and salons so no guest is ever left hanging.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <button data-plan="growth" class="open-trial-btn inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldA px-6 py-3.5 text-sm font-bold text-obsidian transition hover:bg-mint sm:text-base">
+            Start 7-Day Free Trial — $0 Today
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+          <a href="#preview" class="inline-flex items-center justify-center rounded-xl bg-surface px-6 py-3.5 text-sm font-semibold text-white rd-border transition hover:bg-elevated sm:text-base">
+            Explore Live Dashboard
+          </a>
+        </div>
+
+        <p class="mt-3 text-xs font-medium text-slate-400">
+          No credit card required · Cancel in 1 click once subscribed
+        </p>
+
+        <!-- Micro-trust row -->
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-300">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            No card upfront
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Manager role only (never passwords)
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            100% eligible reviews answered
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            1-click cancel
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Honest Demo Card: Harbour Bistro Ltd -->
+      <div class="lg:col-span-6">
+        <div class="rd-elevated rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-400/10 pb-3.5">
+            <div>
+              <p class="text-sm font-bold text-white">Harbour Bistro Ltd</p>
+              <p class="font-mono text-[11px] text-slate-400">Honest Demo Preview · UK Restaurant</p>
+            </div>
+            <!-- Before / After Toggle -->
+            <div class="inline-flex rounded-lg bg-obsidian p-1 rd-border">
+              <button id="hero-before-btn" class="rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-400 transition hover:text-white">
+                Before (62%)
+              </button>
+              <button id="hero-after-btn" class="rounded-md bg-emeraldA px-2.5 py-1 font-mono text-[11px] font-bold text-obsidian transition">
+                After (100%)
+              </button>
+            </div>
+          </div>
+
+          <!-- Centerpiece SVG Ring with emerald glow strictly behind ring -->
+          <div class="mt-6 flex flex-col items-center">
+            <div id="hero-ring-wrap" class="relative flex h-44 w-44 items-center justify-center rounded-full shadow-ring-glow">
+              <svg class="h-44 w-44 -rotate-90" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="11"></circle>
+                <circle id="hero-ring" class="ring-anim" cx="80" cy="80" r="68" fill="none" stroke="#10b981" stroke-width="11" stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="hero-ring-pct" class="font-mono text-4xl font-extrabold text-white">100%</span>
+                <span id="hero-ring-label" class="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-mint">Reply Rate</span>
+              </div>
+            </div>
+
+            <p id="hero-ring-sub" class="mt-3 text-center text-sm font-medium text-slate-300">
+              14/14 recent reviews answered
+            </p>
+            <p class="mt-0.5 text-center font-mono text-[11px] text-slate-500">
+              100% = all eligible reviews answered, not fake 5★ ratings
+            </p>
+          </div>
+
+          <!-- Live Status Chips -->
+          <div class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <div id="hero-chip-manager" class="rounded-xl border border-mint/30 bg-emeraldA/10 px-3 py-2.5 text-center">
+              <p class="font-mono text-[10px] uppercase tracking-wide text-slate-400">Access</p>
+              <p class="mt-0.5 font-mono text-xs font-bold text-mint">Manager: Active</p>
+            </div>
+            <div class="rounded-xl bg-surface px-3 py-2.5 text-center rd-border">
+              <p class="font-mono text-[10px] uppercase tracking-wide text-slate-400">Best Review</p>
+              <p class="mt-0.5 font-mono text-xs font-bold text-white">5★ Service</p>
+            </div>
+            <div class="rounded-xl border border-amberWarn/30 bg-amberWarn/10 px-3 py-2.5 text-center">
+              <p class="font-mono text-[10px] uppercase tracking-wide text-slate-400">Flagged Trend</p>
+              <p class="mt-0.5 font-mono text-xs font-bold text-amberWarn">Sat wait times</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. 2026 CONSUMER REVIEW STATS BAR
+  ======================================================================= -->
+  <section class="border-y border-slate-400/10 bg-surface/60 py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+        <div class="text-center">
+          <p class="font-mono text-3xl font-extrabold text-white">97%</p>
+          <p class="mt-1 text-xs leading-snug text-slate-400">read local reviews<br /><span class="text-slate-500">(41% always)</span></p>
+        </div>
+        <div class="text-center">
+          <p class="font-mono text-3xl font-extrabold text-mint">89%</p>
+          <p class="mt-1 text-xs leading-snug text-slate-400">expect an owner<br />reply to reviews</p>
+        </div>
+        <div class="text-center">
+          <p class="font-mono text-3xl font-extrabold text-amberWarn">50%</p>
+          <p class="mt-1 text-xs leading-snug text-slate-400">put off by generic<br />template replies</p>
+        </div>
+        <div class="text-center">
+          <p class="font-mono text-3xl font-extrabold text-white">74%</p>
+          <p class="mt-1 text-xs leading-snug text-slate-400">only trust reviews from<br />the last 3 months</p>
+        </div>
+        <div class="col-span-2 text-center sm:col-span-1">
+          <p class="font-mono text-3xl font-extrabold text-mint">31%</p>
+          <p class="mt-1 text-xs leading-snug text-slate-400">only choose 4.5★+<br /><span class="text-slate-500">(up from 17% in 2025)</span></p>
+        </div>
+      </div>
+      <p class="mt-6 text-center font-mono text-[11px] text-slate-500">
+        Source: BrightLocal Local Consumer Review Survey 2026 (US adults, n=1,002)
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. INTERACTIVE CLIENT DASHBOARD PREVIEW (4 STAGES + 6 TABS)
+  ======================================================================= -->
+  <section id="preview" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-mint">Demo Preview — Harbour Bistro Ltd</p>
+        <h2 class="mt-2.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Experience the real 7-day trial journey.
+        </h2>
+        <p class="mt-3 text-sm text-slate-400 sm:text-base">
+          Switch between all 4 trial stages below to see how your dashboard behaves — from paused Day 0 until Manager invite, to live green <span class="font-mono text-mint">100%</span> coverage, calm Day 6 reminder, and soft post-trial lock.
+        </p>
+      </div>
+
+      <!-- 4-Stage Psychology & Trial State Switcher -->
+      <div role="tablist" aria-label="Trial state switcher" class="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <button data-stage="0" class="stage-btn rounded-xl bg-surface px-4 py-3 text-left rd-border transition hover:bg-elevated">
+          <span class="block font-mono text-[10px] font-bold uppercase text-amberWarn">Stage 0 · Day 0</span>
+          <span class="mt-0.5 block text-xs font-bold text-white">Waiting for Manager</span>
+        </button>
+        <button data-stage="1" class="stage-btn rounded-xl border border-mint/50 bg-emeraldA/10 px-4 py-3 text-left transition">
+          <span class="block font-mono text-[10px] font-bold uppercase text-mint">Stage 1 · Days 1–3</span>
+          <span class="mt-0.5 block text-xs font-bold text-white">Live 100% (No Pressure)</span>
+        </button>
+        <button data-stage="2" class="stage-btn rounded-xl bg-surface px-4 py-3 text-left rd-border transition hover:bg-elevated">
+          <span class="block font-mono text-[10px] font-bold uppercase text-amberWarn">Stage 2 · Day 6</span>
+          <span class="mt-0.5 block text-xs font-bold text-white">Calm Reminder</span>
+        </button>
+        <button data-stage="3" class="stage-btn rounded-xl bg-surface px-4 py-3 text-left rd-border transition hover:bg-elevated">
+          <span class="block font-mono text-[10px] font-bold uppercase text-roseSoft">Stage 3 · Post-Trial</span>
+          <span class="mt-0.5 block text-xs font-bold text-white">Paused Lock</span>
+        </button>
+      </div>
+
+      <!-- Browser Shell -->
+      <div class="rd-elevated relative mt-5 overflow-hidden rounded-2xl">
+        <!-- Browser Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-400/10 bg-obsidian/90 px-4 py-3">
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-rose-500/75"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-400/75"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+            <span class="ml-2 font-mono text-[11px] text-slate-400">app.replydesk.io/harbour-bistro</span>
+          </div>
+          <span id="stage-top-badge" class="rounded-full border border-mint/35 bg-emeraldA/10 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-mint">
+            Demo Preview · Stage 1 Live
+          </span>
+        </div>
+
+        <!-- Stage Contextual Banner (Stage 0 / Stage 2) -->
+        <div id="stage-banner" class="hidden border-b border-slate-400/10 px-4 py-3 text-xs sm:px-6 sm:text-sm"></div>
+
+        <div class="relative flex flex-col lg:flex-row">
+          <!-- Sidebar Tabs -->
+          <aside class="border-b border-slate-400/10 bg-obsidian/50 p-3 lg:w-56 lg:shrink-0 lg:border-b-0 lg:border-r lg:p-4">
+            <div role="tablist" aria-label="Dashboard tabs" class="no-scrollbar flex gap-1.5 overflow-x-auto lg:flex-col lg:gap-1">
+              <button data-tab="overview" aria-selected="true" class="dash-tab flex shrink-0 items-center gap-2.5 rounded-xl bg-emeraldA/15 px-3 py-2.5 text-left text-xs font-semibold text-mint lg:text-sm">
+                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                Overview
+              </button>
+              <button data-tab="activity" aria-selected="false" class="dash-tab flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:bg-surface hover:text-white lg:text-sm">
+                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Activity
+              </button>
+              <button data-tab="report" aria-selected="false" class="dash-tab flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:bg-surface hover:text-white lg:text-sm">
+                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Monthly Report
+              </button>
+              <button data-tab="achievements" aria-selected="false" class="dash-tab flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:bg-surface hover:text-white lg:text-sm">
+                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                Achievements
+              </button>
+              <button data-tab="locations" aria-selected="false" class="dash-tab flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:bg-surface hover:text-white lg:text-sm">
+                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Locations
+              </button>
+              <button data-tab="connection" aria-selected="false" class="dash-tab flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:bg-surface hover:text-white lg:text-sm">
+                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                Google Connection
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main Viewport -->
+          <main class="relative min-w-0 flex-1 bg-surface/40 p-4 sm:p-6">
+
+            <!-- Stage 3 Soft Post-Trial Lock Overlay (shown only in Stage 3 on sensitive content) -->
+            <div id="stage3-overlay" class="absolute inset-0 z-20 hidden items-center justify-center bg-obsidian/55 p-4 backdrop-blur-[2px]">
+              <div class="rd-card-emerald max-w-md rounded-2xl p-6 text-center">
+                <span class="inline-flex rounded-full border border-roseSoft/40 bg-roseSoft/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-roseSoft">
+                  Trial Paused · 4 Drafted Replies Ready
+                </span>
+                <h4 class="mt-3 text-xl font-extrabold text-white">4 new unanswered reviews waiting</h4>
+                <p class="mt-2 text-xs leading-relaxed text-slate-300">
+                  Your dashboard history is safely preserved. Reactivate to publish your 4 drafted replies and unlock your full Monthly Compliments &amp; Complaints Report.
+                </p>
+                <button data-plan="growth" class="open-trial-btn mt-5 w-full rounded-xl bg-emeraldA py-3 text-sm font-bold text-obsidian transition hover:bg-mint">
+                  Unlock &amp; Reactivate — $49/mo
+                </button>
+                <p class="mt-2 text-[11px] text-slate-400">No long-term contract · Cancel in 1 click anytime</p>
+              </div>
+            </div>
+
+            <!-- TAB 1: OVERVIEW -->
+            <div id="tab-overview" class="dash-panel panel-in space-y-5">
+              <div class="grid grid-cols-1 gap-5 md:grid-cols-12">
+                <!-- Progress ring -->
+                <div class="flex flex-col items-center justify-center rounded-2xl bg-obsidian/70 p-5 rd-border md:col-span-4">
+                  <div class="relative h-32 w-32">
+                    <svg class="h-full w-full -rotate-90" viewBox="0 0 110 110">
+                      <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="10"></circle>
+                      <circle id="dash-ring" class="ring-anim" cx="55" cy="55" r="46" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="0"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span id="dash-pct" class="font-mono text-3xl font-bold text-white">100%</span>
+                      <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">Reply Rate</span>
+                    </div>
+                  </div>
+                  <p id="dash-ring-msg" class="mt-3 text-center text-xs font-semibold text-mint">Perfect — all eligible reviews answered</p>
+                </div>
+
+                <!-- 4 KPI Cards -->
+                <div class="grid grid-cols-2 gap-3 md:col-span-8">
+                  <div class="rounded-xl bg-obsidian/70 p-4 rd-border">
+                    <p class="text-xs text-slate-400">Total Reviews</p>
+                    <p class="mt-1 font-mono text-2xl font-bold text-white">206</p>
+                    <p class="mt-1 text-[11px] text-slate-500">Harbour Bistro Ltd</p>
+                  </div>
+                  <div class="rounded-xl bg-obsidian/70 p-4 rd-border">
+                    <p class="text-xs text-slate-400">Answered</p>
+                    <p id="dash-answered" class="mt-1 font-mono text-2xl font-bold text-mint">206</p>
+                    <p id="dash-answered-sub" class="mt-1 text-[11px] text-mint">0 waiting</p>
+                  </div>
+                  <div class="rounded-xl bg-obsidian/70 p-4 rd-border">
+                    <p class="text-xs text-slate-400">Avg Rating</p>
+                    <p class="mt-1 font-mono text-2xl font-bold text-white">4.7 <span class="text-amberWarn">★</span></p>
+                    <p class="mt-1 text-[11px] text-slate-500">Stable last 90 days</p>
+                  </div>
+                  <div class="rounded-xl bg-obsidian/70 p-4 rd-border">
+                    <p class="text-xs text-slate-400">Response Speed</p>
+                    <p id="dash-speed" class="mt-1 font-mono text-2xl font-bold text-white">&lt;24h</p>
+                    <p id="dash-speed-sub" class="mt-1 text-[11px] text-slate-500">Daily monitoring</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Best & Worst Spotlight (blurred in Stage 3) -->
+              <div id="overview-spotlights" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="rounded-2xl border border-mint/25 bg-emeraldA/5 p-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wide text-mint">Best Review Spotlight</span>
+                    <span class="font-mono text-xs text-amberWarn">5★</span>
+                  </div>
+                  <p class="mt-2.5 text-xs italic leading-relaxed text-slate-300">
+                    "Super fresh sea bass and genuinely warm service from Maya even on a packed Saturday night." — <span class="not-italic text-slate-400">Claire T.</span>
+                  </p>
+                  <div class="mt-3 rounded-xl bg-obsidian/80 p-3 text-xs leading-relaxed text-slate-200 rd-border">
+                    <span class="mb-1 block font-mono text-[10px] font-semibold text-mint">Reply published</span>
+                    "Thank you, Claire! So glad the sea bass hit the spot and that Maya looked after your table during the Saturday rush. Hope to welcome you back soon."
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-roseSoft/25 bg-roseSoft/5 p-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-wide text-roseSoft">Worst Review Recovery Spotlight</span>
+                    <span class="font-mono text-xs text-roseSoft">2★</span>
+                  </div>
+                  <p class="mt-2.5 text-xs italic leading-relaxed text-slate-300">
+                    "Takeaway fries arrived lukewarm and we waited 25 minutes past the quoted pickup time." — <span class="not-italic text-slate-400">David R.</span>
+                  </p>
+                  <div class="mt-3 rounded-xl bg-obsidian/80 p-3 text-xs leading-relaxed text-slate-200 rd-border">
+                    <span class="mb-1 block font-mono text-[10px] font-semibold text-amberWarn">Calm recovery reply</span>
+                    "I'm sorry your takeaway missed the mark, David. We've reviewed our Saturday packing timing with the kitchen team — please reach out directly so we can put this right."
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: ACTIVITY (8 realistic UK restaurant reviews) -->
+            <div id="tab-activity" class="dash-panel panel-in hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-400/10 pb-3.5">
+                <div>
+                  <h3 class="text-base font-bold text-white">Review Activity Log</h3>
+                  <p class="text-xs text-slate-400">Filter by praise, recovery, or ready drafts.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button data-act="all" class="act-btn rounded-lg bg-emeraldA px-3 py-1.5 text-xs font-bold text-obsidian">All (8)</button>
+                  <button data-act="praise" class="act-btn rounded-lg bg-obsidian px-3 py-1.5 text-xs font-medium text-slate-300 rd-border hover:text-white">5★ Praise</button>
+                  <button data-act="recovery" class="act-btn rounded-lg bg-obsidian px-3 py-1.5 text-xs font-medium text-slate-300 rd-border hover:text-white">1–3★ Recovery</button>
+                  <button data-act="draft" class="act-btn rounded-lg bg-obsidian px-3 py-1.5 text-xs font-medium text-slate-300 rd-border hover:text-white">Draft / Ready</button>
+                </div>
+              </div>
+              <div id="activity-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- TAB 3: MONTHLY REPORT -->
+            <div id="tab-report" class="dash-panel panel-in hidden space-y-5">
+              <div id="report-blur-wrap" class="space-y-5">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <!-- Top 3 Compliments -->
+                  <div class="rounded-2xl border border-mint/25 bg-emeraldA/5 p-5">
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wide text-mint">Top 3 Compliments</h4>
+                    <div class="mt-4 space-y-3 text-xs">
+                      <div>
+                        <div class="mb-1 flex justify-between"><span class="font-semibold text-white">Food quality &amp; freshness</span><span class="font-mono text-mint">15 mentions</span></div>
+                        <div class="h-2 rounded-full bg-obsidian"><div class="h-2 rounded-full bg-emeraldA" style="width: 88%"></div></div>
+                      </div>
+                      <div>
+                        <div class="mb-1 flex justify-between"><span class="font-semibold text-white">Friendly staff</span><span class="font-mono text-mint">11 mentions</span></div>
+                        <div class="h-2 rounded-full bg-obsidian"><div class="h-2 rounded-full bg-emeraldA/85" style="width: 65%"></div></div>
+                      </div>
+                      <div>
+                        <div class="mb-1 flex justify-between"><span class="font-semibold text-white">Atmosphere</span><span class="font-mono text-mint">8 mentions</span></div>
+                        <div class="h-2 rounded-full bg-obsidian"><div class="h-2 rounded-full bg-emeraldA/70" style="width: 47%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Top 3 Complaints -->
+                  <div class="rounded-2xl border border-roseSoft/25 bg-roseSoft/5 p-5">
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wide text-roseSoft">Top 3 Complaints &amp; Fixes</h4>
+                    <div class="mt-4 space-y-3 text-xs">
+                      <div>
+                        <div class="mb-1 flex justify-between"><span class="font-semibold text-white">Saturday wait times</span><span class="font-mono text-roseSoft">4 mentions</span></div>
+                        <div class="h-2 rounded-full bg-obsidian"><div class="h-2 rounded-full bg-roseSoft" style="width: 66%"></div></div>
+                        <p class="mt-1 text-[11px] text-slate-400">Fix: Stagger 7–8 PM bookings by 15 mins.</p>
+                      </div>
+                      <div>
+                        <div class="mb-1 flex justify-between"><span class="font-semibold text-white">Cold fries on takeaway</span><span class="font-mono text-amberWarn">3 mentions</span></div>
+                        <div class="h-2 rounded-full bg-obsidian"><div class="h-2 rounded-full bg-amberWarn" style="width: 50%"></div></div>
+                        <p class="mt-1 text-[11px] text-slate-400">Fix: Use vented paper bags &amp; pack fries last.</p>
+                      </div>
+                      <div>
+                        <div class="mb-1 flex justify-between"><span class="font-semibold text-white">Booking phone delays</span><span class="font-mono text-amberWarn">2 mentions</span></div>
+                        <div class="h-2 rounded-full bg-obsidian"><div class="h-2 rounded-full bg-amberWarn/80" style="width: 33%"></div></div>
+                        <p class="mt-1 text-[11px] text-slate-400">Fix: Add online table link to Google profile.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Clean Inline SVG 6-Month Trend Chart -->
+                <div class="rounded-2xl bg-obsidian/70 p-5 rd-border">
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-sm font-bold text-white">6-Month Reply Rate &amp; Rating Trend</h4>
+                    <div class="flex items-center gap-4 font-mono text-[11px]">
+                      <span class="flex items-center gap-1.5 text-mint"><span class="h-2 w-2 rounded-full bg-emeraldA"></span>Reply Rate</span>
+                      <span class="flex items-center gap-1.5 text-amberWarn"><span class="h-2 w-2 rounded-full bg-amberWarn"></span>Avg Rating</span>
+                    </div>
+                  </div>
+                  <svg viewBox="0 0 600 155" class="w-full h-auto" role="img" aria-label="6-month trend chart showing reply rate rising from 48% to 100%">
+                    <line x1="35" y1="20" x2="575" y2="20" stroke="rgba(148,163,184,0.1)" stroke-dasharray="4 4"/>
+                    <line x1="35" y1="70" x2="575" y2="70" stroke="rgba(148,163,184,0.1)" stroke-dasharray="4 4"/>
+                    <line x1="35" y1="120" x2="575" y2="120" stroke="rgba(148,163,184,0.18)"/>
+                    <!-- Reply Rate Line -->
+                    <polyline fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="55,95 155,82 255,65 355,34 455,22 555,20"/>
+                    <!-- Rating Line -->
+                    <polyline fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 4" points="55,62 155,58 255,54 355,48 455,42 555,38"/>
+                    <!-- Data dots -->
+                    <circle cx="55" cy="95" r="4" fill="#10b981"/>
+                    <circle cx="155" cy="82" r="4" fill="#10b981"/>
+                    <circle cx="255" cy="65" r="4" fill="#10b981"/>
+                    <circle cx="355" cy="34" r="4" fill="#10b981"/>
+                    <circle cx="455" cy="22" r="4" fill="#10b981"/>
+                    <circle cx="555" cy="20" r="5" fill="#34d399"/>
+                    <!-- X-axis labels -->
+                    <g fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+                      <text x="55" y="142">Jul (48%)</text>
+                      <text x="155" y="142">Aug (56%)</text>
+                      <text x="255" y="142">Sep (68%)</text>
+                      <text x="355" y="142">Oct (88%)</text>
+                      <text x="455" y="142">Nov (98%)</text>
+                      <text x="555" y="142" fill="#34d399" font-weight="700">Dec (100%)</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: ACHIEVEMENTS -->
+            <div id="tab-achievements" class="dash-panel panel-in hidden">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div class="rd-card-emerald rounded-2xl p-5">
+                  <span class="font-mono text-[10px] font-bold uppercase text-mint">Unlocked</span>
+                  <h4 class="mt-1 text-base font-bold text-white">100% Response Streak</h4>
+                  <p class="mt-1.5 text-xs text-slate-300">Every eligible customer review answered across consecutive weeks.</p>
+                </div>
+                <div class="rounded-2xl border border-mint/25 bg-emeraldA/5 p-5">
+                  <span class="font-mono text-[10px] font-bold uppercase text-mint">Unlocked</span>
+                  <h4 class="mt-1 text-base font-bold text-white">First 10 Reviews</h4>
+                  <p class="mt-1.5 text-xs text-slate-300">Initial backlog cleared with varied, natural human-sounding replies.</p>
+                </div>
+                <div class="rounded-2xl border border-mint/25 bg-emeraldA/5 p-5">
+                  <span class="font-mono text-[10px] font-bold uppercase text-mint">Unlocked</span>
+                  <h4 class="mt-1 text-base font-bold text-white">Calm Recovery Pro</h4>
+                  <p class="mt-1.5 text-xs text-slate-300">1–3★ complaints answered calmly with offline resolution invites.</p>
+                </div>
+                <div class="rounded-2xl border border-mint/25 bg-emeraldA/5 p-5">
+                  <span class="font-mono text-[10px] font-bold uppercase text-mint">Unlocked</span>
+                  <h4 class="mt-1 text-base font-bold text-white">Zero Missed Weeks</h4>
+                  <p class="mt-1.5 text-xs text-slate-300">Daily monitoring with zero unaddressed reviews older than 24h.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 5: LOCATIONS -->
+            <div id="tab-locations" class="dash-panel panel-in hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-bold text-white">Connected Locations (<span id="loc-count">2</span>)</h3>
+                  <p class="text-xs text-slate-400">Try adding a demo branch below.</p>
+                </div>
+                <button id="toggle-add-loc" class="rounded-xl bg-emeraldA px-3.5 py-2 text-xs font-bold text-obsidian transition hover:bg-mint">
+                  + Add Demo Location
+                </button>
+              </div>
+
+              <!-- Inline Demo Form -->
+              <form id="add-loc-form" class="hidden rounded-xl bg-obsidian p-4 rd-border space-y-3">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <input id="new-loc-name" type="text" required placeholder="e.g. Harbour Grill — Maidstone" class="rounded-lg bg-surface px-3 py-2 text-xs text-white placeholder-slate-500 rd-border focus:border-mint focus:outline-none" />
+                  <input id="new-loc-rating" type="number" step="0.1" min="1" max="5" value="4.6" class="rounded-lg bg-surface px-3 py-2 font-mono text-xs text-white rd-border focus:border-mint focus:outline-none" />
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button type="button" id="cancel-add-loc" class="rounded-lg px-3 py-1.5 text-xs text-slate-400 hover:text-white">Cancel</button>
+                  <button type="submit" class="rounded-lg bg-emeraldA px-3.5 py-1.5 text-xs font-bold text-obsidian hover:bg-mint">Add Branch</button>
+                </div>
+              </form>
+
+              <div class="overflow-x-auto rounded-xl rd-border">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-obsidian text-slate-400 font-mono">
+                    <tr>
+                      <th class="px-4 py-3">Location</th>
+                      <th class="px-4 py-3">Rating</th>
+                      <th class="px-4 py-3">Reply Rate</th>
+                      <th class="px-4 py-3">Role</th>
+                    </tr>
+                  </thead>
+                  <tbody id="locations-tbody" class="divide-y divide-slate-400/10 bg-surface/60">
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-white">Harbour Bistro — Sevenoaks</td>
+                      <td class="px-4 py-3 font-mono text-amberWarn">4.7 ★</td>
+                      <td class="px-4 py-3 font-mono text-mint">100%</td>
+                      <td class="px-4 py-3"><span class="rounded-full bg-emeraldA/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-mint">Manager Active</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-white">Harbour Kitchen — Tunbridge Wells</td>
+                      <td class="px-4 py-3 font-mono text-amberWarn">4.6 ★</td>
+                      <td class="px-4 py-3 font-mono text-mint">100%</td>
+                      <td class="px-4 py-3"><span class="rounded-full bg-emeraldA/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-mint">Manager Active</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 6: GOOGLE CONNECTION -->
+            <div id="tab-connection" class="dash-panel panel-in hidden space-y-4">
+              <div id="conn-status-card" class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-mint/35 bg-emeraldA/10 p-4">
+                <div class="flex items-center gap-3">
+                  <span id="conn-dot" class="h-3 w-3 rounded-full bg-mint"></span>
+                  <div>
+                    <p id="conn-title" class="text-sm font-bold text-white">Manager Active — Safe Role</p>
+                    <p id="conn-sub" class="text-xs text-slate-300">Primary ownership remains 100% with your Google account.</p>
+                  </div>
+                </div>
+                <span id="conn-badge" class="rounded-full bg-obsidian px-3 py-1 font-mono text-[11px] font-semibold text-mint">Connected</span>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="rounded-xl bg-obsidian/70 p-4 rd-border">
+                  <p class="font-mono text-[11px] font-bold uppercase text-mint">Can Do</p>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300">Respond to reviews, view performance insights, manage basic info/posts/photos, answer Q&amp;A.</p>
+                </div>
+                <div class="rounded-xl bg-obsidian/70 p-4 rd-border">
+                  <p class="font-mono text-[11px] font-bold uppercase text-roseSoft">Cannot Do</p>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300">Delete your profile, add/remove owners or managers, or transfer primary ownership.</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-obsidian p-4 rd-border">
+                <div>
+                  <p class="text-[11px] text-slate-400">Agency Manager Invite Email</p>
+                  <code class="agency-email font-mono text-sm font-semibold text-mint">reviews@replydesk.example</code>
+                </div>
+                <button class="copy-email-btn rounded-xl bg-emeraldA px-4 py-2 text-xs font-bold text-obsidian transition hover:bg-mint">
+                  Copy Agency Email
+                </button>
+              </div>
+            </div>
+
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. MANAGER ACCESS REALITY & SAFETY SECTION (#manager-access)
+  ======================================================================= -->
+  <section id="manager-access" class="border-t border-slate-400/10 bg-surface/40 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-mint">Manager Access Reality</p>
+        <h2 class="mt-2.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          We can't reply until you make us Manager. Here's why that protects you.
+        </h2>
+        <p class="mt-3 text-sm text-slate-400 sm:text-base">
+          Google does not allow any agency to read private dashboard tools or publish a single reply until the owner invites their email as a <code class="font-mono text-mint">Manager</code>.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Left: 6-step official checklist + copyable email -->
+        <div class="space-y-5 lg:col-span-6">
+          <div class="rd-card rounded-2xl p-6">
+            <h3 class="text-base font-bold text-white">Official Google Business Profile Setup (60 Seconds)</h3>
+            <ol class="mt-5 space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emeraldA/15 font-mono text-xs font-bold text-mint">1</span>
+                <span>Open your <strong class="text-white">Google Business Profile</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emeraldA/15 font-mono text-xs font-bold text-mint">2</span>
+                <span>Click <strong class="text-white">More (⋮)</strong> → <strong class="text-white">Business Profile settings</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emeraldA/15 font-mono text-xs font-bold text-mint">3</span>
+                <span>Select <strong class="text-white">People and access</strong></span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emeraldA/15 font-mono text-xs font-bold text-mint">4</span>
+                <span>Click <strong class="text-white">Add</strong> and paste our agency email below</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emeraldA/15 font-mono text-xs font-bold text-mint">5</span>
+                <span>Select <strong class="text-mint">Manager</strong> (never Owner)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emeraldA/15 font-mono text-xs font-bold text-mint">6</span>
+                <span>Click <strong class="text-white">Invite</strong> — we handle everything from there</span>
+              </li>
+            </ol>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-obsidian px-4 py-3 rd-border">
+              <code class="agency-email font-mono text-sm font-semibold text-mint">reviews@replydesk.example</code>
+              <button class="copy-email-btn rounded-lg bg-emeraldA px-3.5 py-2 text-xs font-bold text-obsidian transition hover:bg-mint">
+                Copy
+              </button>
+            </div>
+
+            <p class="mt-3 text-xs leading-relaxed text-slate-400">
+              <strong class="text-slate-200">Tip:</strong> If 'People and access' isn't shown on desktop browser, open the Google Maps mobile app.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Manager vs Owner Permissions Matrix + Paused Clock Guarantee -->
+        <div class="space-y-5 lg:col-span-6">
+          <div class="rd-card overflow-hidden rounded-2xl">
+            <div class="border-b border-slate-400/10 bg-obsidian/70 px-5 py-3.5">
+              <h3 class="text-base font-bold text-white">Manager vs. Owner Permissions</h3>
+            </div>
+            <div class="divide-y divide-slate-400/10 text-xs sm:text-sm">
+              <div class="grid grid-cols-12 items-center px-5 py-3.5 font-mono text-[11px] uppercase text-slate-400">
+                <span class="col-span-6">Action</span>
+                <span class="col-span-3 text-center text-mint">Manager</span>
+                <span class="col-span-3 text-center">Owner</span>
+              </div>
+              <div class="grid grid-cols-12 items-center px-5 py-3">
+                <span class="col-span-6 text-slate-200">Respond to reviews</span>
+                <span class="col-span-3 text-center font-bold text-mint">Yes</span>
+                <span class="col-span-3 text-center text-slate-400">Yes</span>
+              </div>
+              <div class="grid grid-cols-12 items-center px-5 py-3">
+                <span class="col-span-6 text-slate-200">View insights &amp; Q&amp;A</span>
+                <span class="col-span-3 text-center font-bold text-mint">Yes</span>
+                <span class="col-span-3 text-center text-slate-400">Yes</span>
+              </div>
+              <div class="grid grid-cols-12 items-center px-5 py-3">
+                <span class="col-span-6 text-slate-200">Manage info, posts &amp; photos</span>
+                <span class="col-span-3 text-center font-bold text-mint">Yes</span>
+                <span class="col-span-3 text-center text-slate-400">Yes</span>
+              </div>
+              <div class="grid grid-cols-12 items-center px-5 py-3 bg-obsidian/40">
+                <span class="col-span-6 text-slate-200">Delete or undelete profile</span>
+                <span class="col-span-3 text-center font-bold text-roseSoft">No</span>
+                <span class="col-span-3 text-center text-slate-400">Yes</span>
+              </div>
+              <div class="grid grid-cols-12 items-center px-5 py-3 bg-obsidian/40">
+                <span class="col-span-6 text-slate-200">Add or remove owners/managers</span>
+                <span class="col-span-3 text-center font-bold text-roseSoft">No</span>
+                <span class="col-span-3 text-center text-slate-400">Yes</span>
+              </div>
+              <div class="grid grid-cols-12 items-center px-5 py-3 bg-obsidian/40">
+                <span class="col-span-6 text-slate-200">Transfer primary ownership</span>
+                <span class="col-span-3 text-center font-bold text-roseSoft">No</span>
+                <span class="col-span-3 text-center text-slate-400">Yes</span>
+              </div>
+            </div>
+            <div class="border-t border-slate-400/10 bg-obsidian/60 px-5 py-3 text-xs text-slate-400">
+              Remove access anytime in 1 click under <strong class="text-slate-200">People and access → Remove person</strong>. Google also enforces a 7-day restriction on sensitive changes for new users.
+            </div>
+          </div>
+
+          <!-- Paused Trial Clock Guarantee -->
+          <div class="rd-card-emerald rounded-2xl p-5">
+            <h4 class="text-sm font-bold text-white">Paused Trial Clock Guarantee</h4>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+              Your 7-day free trial clock <strong class="text-mint">never gets wasted before connection</strong>. Signing up reserves your account with $0 and no card, and your full 7 days of live replies only count once Manager access is accepted (if onboarding takes a day, we extend free).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. ZERO-PRESSURE 7-DAY TRIAL TIMELINE (#how-it-works)
+  ======================================================================= -->
+  <section id="how-it-works" class="border-t border-slate-400/10 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-mint">How It Works</p>
+        <h2 class="mt-2.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Zero-pressure 7-day trial timeline.
+        </h2>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rd-card rounded-2xl p-5">
+          <span class="font-mono text-xs font-bold text-mint">Day 0</span>
+          <h3 class="mt-2 text-base font-bold text-white">Reserve ($0, No Card)</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">
+            Pick your plan with zero credit card upfront. Clock stays paused until you invite us as Manager.
+          </p>
+        </div>
+        <div class="rd-card-emerald rounded-2xl p-5">
+          <span class="font-mono text-xs font-bold text-mint">Days 1–3</span>
+          <h3 class="mt-2 text-base font-bold text-white">Watch It Turn Green (100%)</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Eligible reviews answered within ~24h daily in a natural, varied voice. No countdown pressure.
+          </p>
+        </div>
+        <div class="rd-card rounded-2xl p-5">
+          <span class="font-mono text-xs font-bold text-amberWarn">Days 4–5</span>
+          <h3 class="mt-2 text-base font-bold text-white">Review Your Real Insights</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">
+            Read your live Best &amp; Worst spotlights plus top customer compliments and repeat complaints.
+          </p>
+        </div>
+        <div class="rd-card rounded-2xl p-5">
+          <span class="font-mono text-xs font-bold text-white">Day 7</span>
+          <h3 class="mt-2 text-base font-bold text-white">Choose Freely</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-400">
+            Add billing to keep going automatically, or do nothing — the trial pauses with $0 charged.
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center text-xs leading-relaxed text-slate-400">
+        All replies are delivered daily within ~24 hours (never reckless instant spam) in strict compliance with Google's review policies: zero promo links, zero discounts, and zero private customer details.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. INTERACTIVE ROI & BREAK-EVEN CALCULATOR (#roi)
+  ======================================================================= -->
+  <section id="roi" class="border-t border-slate-400/10 bg-surface/40 py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-mint">Illustrative Math</p>
+        <h2 class="mt-2.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          ROI &amp; Break-Even Calculator
+        </h2>
+      </div>
+
+      <div class="rd-elevated mt-10 grid grid-cols-1 gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-12">
+        <!-- Left sliders -->
+        <div class="space-y-6 lg:col-span-6">
+          <div>
+            <div class="mb-2 flex justify-between text-sm">
+              <label for="roi-bill" class="font-semibold text-white">Average bill / ticket value</label>
+              <span id="roi-bill-val" class="font-mono font-bold text-mint">$45</span>
+            </div>
+            <input id="roi-bill" type="range" min="15" max="200" step="5" value="45" class="rd-slider" />
+          </div>
+
+          <div>
+            <div class="mb-2 flex justify-between text-sm">
+              <label for="roi-new" class="font-semibold text-white">New reviews / month</label>
+              <span id="roi-new-val" class="font-mono font-bold text-mint">24</span>
+            </div>
+            <input id="roi-new" type="range" min="5" max="120" step="1" value="24" class="rd-slider" />
+          </div>
+
+          <div>
+            <div class="mb-2 flex justify-between text-sm">
+              <label for="roi-unanswered" class="font-semibold text-white">Current unanswered reviews</label>
+              <span id="roi-unanswered-val" class="font-mono font-bold text-amberWarn">12</span>
+            </div>
+            <input id="roi-unanswered" type="range" min="1" max="80" step="1" value="12" class="rd-slider" />
+          </div>
+
+          <div>
+            <p class="mb-2 text-sm font-semibold text-white">Select plan</p>
+            <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+              <button data-roi-plan="39" data-roi-key="starter" class="roi-plan-btn rounded-xl bg-obsidian py-2.5 font-bold text-slate-300 rd-border transition hover:text-white">$39/mo</button>
+              <button data-roi-plan="49" data-roi-key="growth" class="roi-plan-btn rounded-xl bg-emeraldA py-2.5 font-bold text-obsidian transition">$49/mo</button>
+              <button data-roi-plan="79" data-roi-key="pro" class="roi-plan-btn rounded-xl bg-obsidian py-2.5 font-bold text-slate-300 rd-border transition hover:text-white">$79/mo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right outputs -->
+        <div class="flex flex-col justify-between space-y-4 lg:col-span-6">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-obsidian/80 p-4 rd-border">
+              <p class="text-[11px] text-slate-400">Plan cost</p>
+              <p id="roi-cost" class="mt-1 font-mono text-2xl font-bold text-white">$49/mo</p>
+              <p id="roi-day-cost" class="font-mono text-[11px] text-mint">$1.63/day</p>
+            </div>
+            <div class="rounded-xl bg-obsidian/80 p-4 rd-border">
+              <p class="text-[11px] text-slate-400">Staff time saved / mo</p>
+              <p id="roi-hours" class="mt-1 font-mono text-2xl font-bold text-white">1.6 hrs</p>
+              <p class="font-mono text-[11px] text-slate-500">4 mins per reply</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-mint/35 bg-emeraldA/10 p-4 text-center">
+            <p class="text-xs font-semibold uppercase tracking-wide text-mint">New / recovered guests to break even</p>
+            <p id="roi-breakeven" class="mt-1 font-mono text-3xl font-extrabold text-white">1.1 guests</p>
+          </div>
+
+          <div class="rounded-xl bg-obsidian/80 p-4 rd-border text-center">
+            <p class="text-[11px] text-slate-400">Estimated ticket value visible on unanswered reviews</p>
+            <p id="roi-risk" class="mt-1 font-mono text-xl font-bold text-amberWarn">$540</p>
+          </div>
+
+          <button id="roi-cta-btn" data-plan="growth" class="open-trial-btn w-full rounded-xl bg-emeraldA py-3 text-sm font-bold text-obsidian transition hover:bg-mint">
+            Start 7-Day Free Trial on Growth — $0 Today
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       8. TRANSPARENT PRICING SECTION (#pricing)
+  ======================================================================= -->
+  <section id="pricing" class="border-t border-slate-400/10 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-mint">Transparent Pricing</p>
+        <h2 class="mt-2.5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Simple plans. No credit card to start.
+        </h2>
+
+        <!-- Monthly / Annual Toggle -->
+        <div class="mt-7 inline-flex items-center gap-1.5 rounded-full bg-surface p-1.5 rd-border">
+          <button id="bill-monthly" class="rounded-full bg-emeraldA px-4 py-1.5 text-xs font-bold text-obsidian transition sm:text-sm">Monthly</button>
+          <button id="bill-annual" class="flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium text-slate-300 transition hover:text-white sm:text-sm">
+            Annual
+            <span class="rounded-full bg-emeraldA/15 px-2 py-0.5 font-mono text-[10px] font-bold text-mint">2 months free · 16.7%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Starter -->
+        <div class="rd-card flex flex-col rounded-2xl p-6 sm:p-7">
+          <h3 class="text-lg font-bold text-white">Starter</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span id="price-starter" class="font-mono text-4xl font-extrabold text-white">$39</span>
+            <span class="text-sm text-slate-400">/mo</span>
+          </div>
+          <p id="sub-starter" class="mt-1 font-mono text-xs text-slate-400">$1.30/day</p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>1 Google location</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Daily monitoring &amp; tailored replies (within 24h)</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>100% response-rate tracking</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Policy-safe replies (no links/discounts)</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Monthly email summary</li>
+          </ul>
+          <button data-plan="starter" class="open-trial-btn mt-7 w-full rounded-xl bg-elevated py-3 text-sm font-bold text-white rd-border transition hover:border-mint/50 hover:bg-surface">
+            Start 7-Day Free Trial
+          </button>
+          <p class="mt-2.5 text-center text-[11px] text-slate-400">No credit card upfront · $0 due today</p>
+        </div>
+
+        <!-- Growth (Most Popular) -->
+        <div class="rd-card-emerald relative flex flex-col rounded-2xl p-6 sm:p-7 lg:-mt-3 lg:mb-3 border-t-4 border-t-emeraldA">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-emeraldA px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wide text-obsidian">
+            Most Popular
+          </span>
+          <h3 class="text-lg font-bold text-white">Growth</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span id="price-growth" class="font-mono text-4xl font-extrabold text-white">$49</span>
+            <span class="text-sm text-slate-300">/mo</span>
+          </div>
+          <p id="sub-growth" class="mt-1 font-mono text-xs text-mint">$1.63/day</p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm text-slate-200">
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><strong class="text-white">Everything in Starter</strong></li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Best &amp; Worst review spotlight</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><strong class="text-white">Monthly Compliments &amp; Complaints Report</strong></li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Priority 1–3★ recovery alerts</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Client insight dashboard</li>
+          </ul>
+          <button data-plan="growth" class="open-trial-btn mt-7 w-full rounded-xl bg-emeraldA py-3 text-sm font-bold text-obsidian transition hover:bg-mint">
+            Start 7-Day Free Trial
+          </button>
+          <p class="mt-2.5 text-center text-[11px] text-mint/90">No credit card upfront · $0 due today</p>
+        </div>
+
+        <!-- Pro -->
+        <div class="rd-card flex flex-col rounded-2xl p-6 sm:p-7">
+          <h3 class="text-lg font-bold text-white">Pro</h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span id="price-pro" class="font-mono text-4xl font-extrabold text-white">$79</span>
+            <span class="text-sm text-slate-400">/mo</span>
+          </div>
+          <p id="sub-pro" class="mt-1 font-mono text-xs text-slate-400">$2.63/day</p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Up to 3 Google locations</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Consolidated multi-location reporting</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Custom brand-voice rules &amp; escalation list</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Priority support</li>
+          </ul>
+          <button data-plan="pro" class="open-trial-btn mt-7 w-full rounded-xl bg-elevated py-3 text-sm font-bold text-white rd-border transition hover:border-mint/50 hover:bg-surface">
+            Start 7-Day Free Trial
+          </button>
+          <p class="mt-2.5 text-center text-[11px] text-slate-400">No credit card upfront · $0 due today</p>
+        </div>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-2xl bg-surface px-5 py-4 text-xs font-medium text-slate-300 rd-border">
+        <span>No card required to trial</span>
+        <span class="text-slate-600">·</span>
+        <span>Merchant of Record billing (Freemius) (global taxes handled)</span>
+        <span class="text-slate-600">·</span>
+        <span>Cancel in 1 click anytime</span>
+        <span class="text-slate-600">·</span>
+        <span>Trial reminder email sent before billing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       9. FAQ ACCORDION (#faq) — 8 ESSENTIAL QUESTIONS
+  ======================================================================= -->
+  <section id="faq" class="border-t border-slate-400/10 bg-surface/40 py-16 sm:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-mint">FAQ</p>
+        <h2 class="mt-2.5 text-3xl font-extrabold tracking-tight text-white">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="mt-10 space-y-3">
+        <div class="faq-item rd-card rounded-2xl" data-open="false">
+          <button aria-expanded="false" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white">
+            <span>Can you start replying before I add you as Manager?</span>
+            <svg class="faq-icon h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-5"><p class="pb-4 text-sm leading-relaxed text-slate-400">No — Google does not allow anyone to read your private dashboard tools or publish a review reply until you invite our email as a Manager. That's why your 7-day trial clock stays paused until Manager access is accepted, so you never lose a single day waiting on setup.</p></div>
+        </div>
+
+        <div class="faq-item rd-card rounded-2xl" data-open="false">
+          <button aria-expanded="false" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white">
+            <span>Is adding you as Manager safe? Can you delete my profile or lock me out?</span>
+            <svg class="faq-icon h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-5"><p class="pb-4 text-sm leading-relaxed text-slate-400">Yes, it is completely safe. Google's Manager role cannot delete or undelete your profile, cannot add or remove owners/managers, and cannot transfer primary ownership. You can revoke access anytime in 1 click under People and access → Remove person.</p></div>
+        </div>
+
+        <div class="faq-item rd-card rounded-2xl" data-open="false">
+          <button aria-expanded="false" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white">
+            <span>Do I really not need a credit card to start the 7-day trial?</span>
+            <svg class="faq-icon h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-5"><p class="pb-4 text-sm leading-relaxed text-slate-400">Correct. There is no credit card required upfront and $0 charged today. We want you to see real replies and customer insights on your own listing before deciding whether to subscribe.</p></div>
+        </div>
+
+        <div class="faq-item rd-card rounded-2xl" data-open="false">
+          <button aria-expanded="false" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white">
+            <span>What happens on Day 7 if I decide not to continue?</span>
+            <svg class="faq-icon h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-5"><p class="pb-4 text-sm leading-relaxed text-slate-400">If you don't add billing, your trial simply pauses automatically with $0 charged. Already published replies remain live on your Google Business Profile permanently.</p></div>
+        </div>
+
+        <div class="faq-item rd-card rounded-2xl" data-open="false">
+          <button aria-expanded="false" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white">
+            <span>Are AI-assisted review replies allowed by Google? Will they sound robotic?</span>
+            <svg class="faq-icon h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-5"><p class="pb-4 text-sm leading-relaxed text-slate-400">Yes — Google permits drafted replies and does not require AI disclosure. Every reply references real details from the guest's review with varied natural phrasing, strictly avoiding promo links, discounts, or private customer details.</p></div>
+        </div>
+
+        <div class="faq-item rd-card rounded-2xl" data-open="false">
+          <button aria-expanded="false" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white">
+            <span>How quickly are new reviews answered?</span>
+            <svg class="faq-icon h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-5"><p class="pb-4 text-sm leading-relaxed text-slate-400">Profiles are monitored daily, and new eligible reviews are answered within ~24 hours in a varied natural tone — fast enough to impress guests while staying sustainable and policy-safe.</p></div>
+        </div>
+
+        <div class="faq-item rd-card rounded-2xl" data-open="false">
+          <button aria-expanded="false" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white">
+            <span>What happens with angry 1-star reviews, refunds, or legal claims?</span>
+            <svg class="faq-icon h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-5"><p class="pb-4 text-sm leading-relaxed text-slate-400">Low-star reviews receive a calm, non-defensive reply inviting the guest to resolve the issue offline. Any sensitive refund dispute, allergen issue, or legal claim is flagged for quick owner review before publishing.</p></div>
+        </div>
+
+        <div class="faq-item rd-card rounded-2xl" data-open="false">
+          <button aria-expanded="false" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-white">
+            <span>How do I cancel later?</span>
+            <svg class="faq-icon h-4 w-4 shrink-0 text-mint" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-body px-5"><p class="pb-4 text-sm leading-relaxed text-slate-400">Open the Customer Portal, enter your email for a 6-digit login code, and click Cancel at period end in 1 click. You can also remove our Manager access anytime inside Google Business Profile.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       10. FINAL CLOSING BANNER + FOOTER
+  ======================================================================= -->
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="rd-card-emerald rounded-3xl px-6 py-12 text-center sm:px-12">
+        <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          See every review answered — before you ever pay a cent.
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-slate-300">
+          No credit card required. Your 7-day trial clock only begins once Manager access is accepted.
+        </p>
+        <div class="mt-8">
+          <button data-plan="growth" class="open-trial-btn inline-flex items-center justify-center gap-2 rounded-xl bg-emeraldA px-7 py-3.5 text-sm font-bold text-obsidian transition hover:bg-mint sm:text-base">
+            Start 7-Day Free Trial — $0 Today
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-400/10 bg-obsidian py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <span class="text-sm font-extrabold text-white">Reply Desk</span>
+        <p class="mt-1 text-xs text-slate-500">Demo data shown for Harbour Bistro Ltd is illustrative. © 2026 Reply Desk.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs font-medium text-slate-400">
+        <button data-legal="privacy" class="legal-btn transition hover:text-white">Privacy Policy</button>
+        <button data-legal="terms" class="legal-btn transition hover:text-white">Terms of Service</button>
+        <button data-legal="cancel" class="legal-btn transition hover:text-white">Cancellation &amp; Refund Policy</button>
+        <button data-legal="review" class="legal-btn transition hover:text-white">Review Policy</button>
+        <button id="open-portal-footer" class="transition hover:text-mint">Customer Portal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: 2-STEP NO-CARD TRIAL MODAL
+  ======================================================================= -->
+  <div id="trial-modal" role="dialog" aria-modal="true" aria-labelledby="tm-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="rd-elevated w-full max-w-lg rounded-2xl p-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-400/10 pb-3">
+        <div>
+          <span class="rounded-full bg-emeraldA/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-mint">No Credit Card Required · $0 Today</span>
+          <h3 id="tm-title" class="mt-1.5 text-lg font-extrabold text-white">Start Your 7-Day Free Trial</h3>
+        </div>
+        <button id="tm-close" aria-label="Close modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-surface hover:text-white">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- STEP 1: Business details -->
+      <form id="tm-step1" class="mt-5 space-y-4">
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="mb-1 block font-semibold text-slate-300" for="tm-plan">Plan</label>
+            <select id="tm-plan" class="w-full rounded-xl bg-obsidian px-3 py-2.5 text-white rd-border focus:border-mint focus:outline-none">
+              <option value="starter">Starter ($39/mo)</option>
+              <option value="growth" selected>Growth ($49/mo)</option>
+              <option value="pro">Pro ($79/mo)</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block font-semibold text-slate-300" for="tm-cycle">Billing Cycle</label>
+            <select id="tm-cycle" class="w-full rounded-xl bg-obsidian px-3 py-2.5 text-white rd-border focus:border-mint focus:outline-none">
+              <option value="monthly">Monthly</option>
+              <option value="annual" id="tm-cycle-annual">Annual (2 mos free)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="tm-business">Business Name *</label>
+          <input id="tm-business" type="text" required placeholder="e.g. Harbour Bistro Ltd" class="w-full rounded-xl bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rd-border focus:border-mint focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="tm-email">Work Email *</label>
+          <input id="tm-email" type="email" required placeholder="owner@harbourbistro.co.uk" class="w-full rounded-xl bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rd-border focus:border-mint focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-slate-300" for="tm-maps">Google Maps Link (optional)</label>
+          <input id="tm-maps" type="url" placeholder="https://maps.google.com/..." class="w-full rounded-xl bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rd-border focus:border-mint focus:outline-none" />
+        </div>
+
+        <button type="submit" class="w-full rounded-xl bg-emeraldA py-3 text-sm font-bold text-obsidian transition hover:bg-mint">
+          Reserve My Trial — Next Step →
+        </button>
+        <p class="text-center text-[11px] text-slate-400">Step 1 of 2 · Clock stays paused until you invite us as Manager.</p>
+      </form>
+
+      <!-- STEP 2: Manager Invite Activation Screen -->
+      <div id="tm-step2" class="mt-5 hidden space-y-4">
+        <div class="rounded-xl border border-mint/30 bg-emeraldA/10 p-4">
+          <p class="text-xs font-bold text-mint">✓ Trial spot reserved for <span id="tm-confirm-biz">your business</span></p>
+          <p class="mt-1 text-xs text-slate-300">We can't reply until you invite our agency email as <strong class="text-white">Manager</strong>. Your 7-day clock starts only once accepted.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-obsidian px-4 py-3 rd-border">
+          <code class="agency-email font-mono text-sm font-semibold text-mint">reviews@replydesk.example</code>
+          <button type="button" class="copy-email-btn rounded-lg bg-emeraldA px-3 py-1.5 text-xs font-bold text-obsidian hover:bg-mint">Copy Agency Email</button>
+        </div>
+
+        <ol class="space-y-1.5 text-xs text-slate-300">
+          <li>1. Open your Google Business Profile → <strong class="text-white">More (⋮)</strong> → <strong class="text-white">Business Profile settings</strong></li>
+          <li>2. Go to <strong class="text-white">People and access</strong> → <strong class="text-white">Add</strong></li>
+          <li>3. Paste the email above → select <strong class="text-mint">Manager</strong> → <strong class="text-white">Invite</strong></li>
+        </ol>
+
+        <label class="flex items-start gap-2.5 rounded-xl bg-obsidian/70 p-3 text-xs text-slate-300 rd-border cursor-pointer">
+          <input id="tm-confirm-check" type="checkbox" class="mt-0.5 h-4 w-4 accent-emerald-500" />
+          <span>I understand replies start only after I invite the Manager email, and my 7-day no-card trial clock begins then.</span>
+        </label>
+
+        <div class="rounded-xl bg-surface p-3 font-mono text-[11px] leading-relaxed text-slate-400 rd-border">
+          <strong class="text-slate-200">Day 0 → Day 7:</strong> $0 today (no card) · Live replies once connected · Add billing via Freemius on Day 5–7 to continue, or let it pause free.
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" id="tm-back" class="rounded-xl bg-surface px-4 py-2.5 text-xs font-semibold text-slate-300 rd-border hover:text-white">← Back</button>
+          <button type="button" id="tm-finish" class="flex-1 rounded-xl bg-emeraldA py-2.5 text-sm font-bold text-obsidian transition hover:bg-mint">Done — Finish Setup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: CUSTOMER PORTAL & 1-CLICK CANCEL PREVIEW
+  ======================================================================= -->
+  <div id="portal-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="rd-elevated w-full max-w-md rounded-2xl p-6">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-400/10 pb-3">
+        <div>
+          <span class="font-mono text-[10px] font-bold uppercase text-mint">Freemius Customer Portal</span>
+          <h3 id="pm-title" class="mt-1 text-lg font-extrabold text-white">Manage Billing or Cancel</h3>
+        </div>
+        <button id="pm-close" aria-label="Close portal modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-surface hover:text-white">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="mt-4 text-sm leading-relaxed text-slate-300">
+        Enter your work email to receive a <strong class="text-white">6-digit login code</strong>. Inside the portal you can add billing on Day 5–7, download invoices, or <strong class="text-mint">cancel in 1 click</strong> at period end.
+      </p>
+      <form id="portal-form" class="mt-4 space-y-3">
+        <input id="portal-email" type="email" required placeholder="you@business.com" class="w-full rounded-xl bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-500 rd-border focus:border-mint focus:outline-none" />
+        <button type="submit" class="w-full rounded-xl bg-emeraldA py-2.5 text-sm font-bold text-obsidian hover:bg-mint">Send 6-Digit Login Code (Preview)</button>
+      </form>
+      <p class="mt-3 font-mono text-[11px] text-slate-500">Paste your live Freemius portal URL into CHECKOUT_CONFIG.customerPortalUrl.</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: LEGAL & POLICY MODALS
+  ======================================================================= -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="lm-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="rd-elevated w-full max-w-lg rounded-2xl p-6">
+      <div class="flex items-center justify-between border-b border-slate-400/10 pb-3">
+        <h3 id="lm-title" class="text-lg font-bold text-white">Policy</h3>
+        <button id="lm-close" aria-label="Close legal modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-surface hover:text-white">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="lm-body" class="mt-4 space-y-3 text-sm leading-relaxed text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SELF-CONTAINED JAVASCRIPT
+  ======================================================================= -->
+  <script>
+    (function () {
+      // Populate agency emails
+      document.querySelectorAll('.agency-email').forEach(el => {
+        el.textContent = CHECKOUT_CONFIG.managerEmail;
+      });
+
+      // Toast helper
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      let toastTimer;
+      function showToast(msg, duration) {
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, duration || 2500);
+      }
+
+      // Post-checkout: Freemius returns here after the trial starts.
+      // The custom redirect URL is the plain site URL, so we also accept the
+      // legacy ?checkout_id=... param in case a checkout link appends it.
+      const returnedParams = new URLSearchParams(window.location.search);
+      const returnedCheckout = returnedParams.get('checkout_id') || returnedParams.get('checkout') || returnedParams.get('trial');
+      if (returnedCheckout) {
+        showToast('Trial started. Check your email for the Freemius receipt.', 12000);
+        document.querySelectorAll('.open-trial-btn').forEach(btn => {
+          btn.textContent = 'Trial active: send your Manager invite';
+        });
+      }
+
+      // Copy agency email
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (e) {
+          showToast('Copy manually: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+      document.querySelectorAll('.copy-email-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText(CHECKOUT_CONFIG.managerEmail, 'Agency email copied!');
+        });
+      });
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const open = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!open));
+      });
+      document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }));
+
+      // Hero Before / After toggle
+      const HERO_CIRC = 427.26;
+      const heroRing = document.getElementById('hero-ring');
+      const heroPct = document.getElementById('hero-ring-pct');
+      const heroSub = document.getElementById('hero-ring-sub');
+      const heroLabel = document.getElementById('hero-ring-label');
+      const heroChip = document.getElementById('hero-chip-manager');
+      const heroBefore = document.getElementById('hero-before-btn');
+      const heroAfter = document.getElementById('hero-after-btn');
+
+      heroBefore.addEventListener('click', () => {
+        heroBefore.className = 'rounded-md bg-elevated px-2.5 py-1 font-mono text-[11px] font-bold text-amberWarn transition';
+        heroAfter.className = 'rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-400 transition hover:text-white';
+        heroRing.style.stroke = '#f59e0b';
+        heroRing.style.strokeDashoffset = (HERO_CIRC * (1 - 0.62)).toFixed(2);
+        heroPct.textContent = '62%';
+        heroLabel.className = 'mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-amberWarn';
+        heroSub.textContent = '9/14 recent reviews answered (5 waiting)';
+        heroChip.className = 'rounded-xl border border-amberWarn/30 bg-amberWarn/10 px-3 py-2.5 text-center';
+        heroChip.innerHTML = '<p class="font-mono text-[10px] uppercase tracking-wide text-slate-400">Access</p><p class="mt-0.5 font-mono text-xs font-bold text-amberWarn">Pending Invite</p>';
+      });
+      heroAfter.addEventListener('click', () => {
+        heroAfter.className = 'rounded-md bg-emeraldA px-2.5 py-1 font-mono text-[11px] font-bold text-obsidian transition';
+        heroBefore.className = 'rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-400 transition hover:text-white';
+        heroRing.style.stroke = '#10b981';
+        heroRing.style.strokeDashoffset = '0';
+        heroPct.textContent = '100%';
+        heroLabel.className = 'mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-mint';
+        heroSub.textContent = '14/14 recent reviews answered';
+        heroChip.className = 'rounded-xl border border-mint/30 bg-emeraldA/10 px-3 py-2.5 text-center';
+        heroChip.innerHTML = '<p class="font-mono text-[10px] uppercase tracking-wide text-slate-400">Access</p><p class="mt-0.5 font-mono text-xs font-bold text-mint">Manager: Active</p>';
+      });
+
+      // Dashboard Tabs
+      const dashTabs = document.querySelectorAll('.dash-tab');
+      const dashPanels = document.querySelectorAll('.dash-panel');
+      dashTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          dashTabs.forEach(b => {
+            b.setAttribute('aria-selected', 'false');
+            b.className = 'dash-tab flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-medium text-slate-400 hover:bg-surface hover:text-white lg:text-sm';
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'dash-tab flex shrink-0 items-center gap-2.5 rounded-xl bg-emeraldA/15 px-3 py-2.5 text-left text-xs font-semibold text-mint lg:text-sm';
+          dashPanels.forEach(p => p.classList.add('hidden'));
+          document.getElementById('tab-' + target).classList.remove('hidden');
+        });
+      });
+
+      // 4-Stage Psychology & Trial State Switcher
+      const DASH_CIRC = 289.03;
+      const stageBtns = document.querySelectorAll('.stage-btn');
+      const stageBanner = document.getElementById('stage-banner');
+      const stageTopBadge = document.getElementById('stage-top-badge');
+      const stage3Overlay = document.getElementById('stage3-overlay');
+      const overviewSpotlights = document.getElementById('overview-spotlights');
+      const reportBlurWrap = document.getElementById('report-blur-wrap');
+
+      function applyStage(stage) {
+        stageBtns.forEach(b => {
+          const s = b.getAttribute('data-stage');
+          b.className = (s === stage)
+            ? 'stage-btn rounded-xl border border-mint/50 bg-emeraldA/10 px-4 py-3 text-left transition'
+            : 'stage-btn rounded-xl bg-surface px-4 py-3 text-left rd-border transition hover:bg-elevated';
+        });
+
+        const ring = document.getElementById('dash-ring');
+        const pct = document.getElementById('dash-pct');
+        const msg = document.getElementById('dash-ring-msg');
+        const ans = document.getElementById('dash-answered');
+        const ansSub = document.getElementById('dash-answered-sub');
+        const spd = document.getElementById('dash-speed');
+        const spdSub = document.getElementById('dash-speed-sub');
+
+        const connCard = document.getElementById('conn-status-card');
+        const connDot = document.getElementById('conn-dot');
+        const connTitle = document.getElementById('conn-title');
+        const connSub = document.getElementById('conn-sub');
+        const connBadge = document.getElementById('conn-badge');
+
+        // Reset overlays
+        stage3Overlay.classList.add('hidden');
+        stage3Overlay.classList.remove('flex');
+        overviewSpotlights.classList.remove('stage-blur');
+        reportBlurWrap.classList.remove('stage-blur');
+
+        if (stage === '0') {
+          stageTopBadge.textContent = 'Day 0 of 7 — Clock Paused';
+          stageTopBadge.className = 'rounded-full border border-amberWarn/40 bg-amberWarn/15 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-amberWarn';
+          stageBanner.className = 'flex flex-wrap items-center justify-between gap-2 border-b border-amberWarn/30 bg-amberWarn/10 px-4 py-3 text-xs text-amberWarn sm:px-6';
+          stageBanner.innerHTML = '<span><strong>Day 0 of 7 — clock paused until Manager invite.</strong> Replies cannot start until you invite our email as Manager.</span><a href="#manager-access" class="rounded-lg bg-amberWarn px-3 py-1 font-bold text-obsidian hover:opacity-90">See 60s Setup</a>';
+          ring.style.stroke = '#f59e0b';
+          ring.style.strokeDashoffset = (DASH_CIRC * (1 - 0.62)).toFixed(2);
+          pct.textContent = '62%';
+          msg.textContent = 'Waiting for Manager invite to clear backlog';
+          msg.className = 'mt-3 text-center text-xs font-semibold text-amberWarn';
+          ans.textContent = '128'; ans.className = 'mt-1 font-mono text-2xl font-bold text-amberWarn';
+          ansSub.textContent = '78 unanswered waiting'; ansSub.className = 'mt-1 text-[11px] text-amberWarn';
+          spd.textContent = 'Paused'; spdSub.textContent = 'Starts at connection';
+          connCard.className = 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amberWarn/35 bg-amberWarn/10 p-4';
+          connDot.className = 'h-3 w-3 rounded-full bg-amberWarn';
+          connTitle.textContent = 'Pending Manager Invite';
+          connSub.textContent = 'Invite our agency email as Manager so live replies can begin.';
+          connBadge.textContent = 'Waiting'; connBadge.className = 'rounded-full bg-obsidian px-3 py-1 font-mono text-[11px] font-semibold text-amberWarn';
+        } else if (stage === '1') {
+          stageTopBadge.textContent = 'Demo Preview · Stage 1 Live';
+          stageTopBadge.className = 'rounded-full border border-mint/35 bg-emeraldA/10 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-mint';
+          stageBanner.className = 'hidden';
+          ring.style.stroke = '#10b981';
+          ring.style.strokeDashoffset = '0';
+          pct.textContent = '100%';
+          msg.textContent = 'Perfect — all eligible reviews answered';
+          msg.className = 'mt-3 text-center text-xs font-semibold text-mint';
+          ans.textContent = '206'; ans.className = 'mt-1 font-mono text-2xl font-bold text-mint';
+          ansSub.textContent = '0 waiting'; ansSub.className = 'mt-1 text-[11px] text-mint';
+          spd.textContent = '<24h'; spdSub.textContent = 'Daily monitoring';
+          connCard.className = 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-mint/35 bg-emeraldA/10 p-4';
+          connDot.className = 'h-3 w-3 rounded-full bg-mint';
+          connTitle.textContent = 'Manager Active — Safe Role';
+          connSub.textContent = 'Primary ownership remains 100% with your Google account.';
+          connBadge.textContent = 'Connected'; connBadge.className = 'rounded-full bg-obsidian px-3 py-1 font-mono text-[11px] font-semibold text-mint';
+        } else if (stage === '2') {
+          stageTopBadge.textContent = 'Stage 2 · Day 6 Calm Reminder';
+          stageTopBadge.className = 'rounded-full border border-amberWarn/40 bg-amberWarn/15 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-amberWarn';
+          stageBanner.className = 'flex flex-wrap items-center justify-between gap-3 border-b border-mint/25 bg-obsidian/90 px-4 py-3 text-xs text-slate-200 sm:px-6';
+          stageBanner.innerHTML = '<span>Free trial ends in <strong class="font-mono text-amberWarn">23h 40m</strong> · <strong class="text-mint">14/14 reviews answered</strong> · 3 repeat complaints identified</span><button data-plan="growth" class="open-trial-btn-dyn rounded-lg bg-emeraldA px-3.5 py-1.5 font-bold text-obsidian hover:bg-mint">Add Billing to Keep Active</button>';
+          stageBanner.querySelector('.open-trial-btn-dyn').addEventListener('click', () => openTrialModal('growth'));
+          ring.style.stroke = '#10b981';
+          ring.style.strokeDashoffset = '0';
+          pct.textContent = '100%';
+          msg.textContent = '14/14 trial reviews answered';
+          msg.className = 'mt-3 text-center text-xs font-semibold text-mint';
+          ans.textContent = '206'; ans.className = 'mt-1 font-mono text-2xl font-bold text-mint';
+          ansSub.textContent = '0 waiting'; ansSub.className = 'mt-1 text-[11px] text-mint';
+          spd.textContent = '<24h'; spdSub.textContent = 'Daily monitoring';
+          connCard.className = 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-mint/35 bg-emeraldA/10 p-4';
+          connDot.className = 'h-3 w-3 rounded-full bg-mint';
+          connTitle.textContent = 'Manager Active — Safe Role';
+          connBadge.textContent = 'Connected'; connBadge.className = 'rounded-full bg-obsidian px-3 py-1 font-mono text-[11px] font-semibold text-mint';
+        } else if (stage === '3') {
+          stageTopBadge.textContent = 'Stage 3 · Post-Trial Paused';
+          stageTopBadge.className = 'rounded-full border border-roseSoft/40 bg-roseSoft/15 px-3 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-roseSoft';
+          stageBanner.className = 'hidden';
+          ring.style.stroke = '#f43f5e';
+          ring.style.strokeDashoffset = (DASH_CIRC * (1 - 0.96)).toFixed(2);
+          pct.textContent = '96%';
+          msg.textContent = '4 new unanswered reviews waiting';
+          msg.className = 'mt-3 text-center text-xs font-semibold text-roseSoft';
+          ans.textContent = '206'; ans.className = 'mt-1 font-mono text-2xl font-bold text-slate-300';
+          ansSub.textContent = '4 drafted replies ready'; ansSub.className = 'mt-1 text-[11px] text-roseSoft';
+          spd.textContent = 'Paused'; spdSub.textContent = 'Reactivate to publish';
+          overviewSpotlights.classList.add('stage-blur');
+          reportBlurWrap.classList.add('stage-blur');
+          stage3Overlay.classList.remove('hidden');
+          stage3Overlay.classList.add('flex');
+        }
+      }
+      stageBtns.forEach(btn => btn.addEventListener('click', () => applyStage(btn.getAttribute('data-stage'))));
+
+      // Activity Feed (8 realistic UK restaurant reviews)
+      const activityData = [
+        { type: 'praise', name: 'Claire T.', stars: 5, text: 'Super fresh sea bass and genuinely warm service from Maya even on a packed Saturday night.', reply: 'Thank you, Claire! So glad the sea bass hit the spot and that Maya looked after your table during the Saturday rush.' },
+        { type: 'recovery', name: 'David R.', stars: 2, text: 'Takeaway fries arrived lukewarm and we waited 25 minutes past the quoted pickup time.', reply: 'Sorry your takeaway missed the mark, David. We reviewed our Saturday packing timing — please reach out directly so we can put this right.' },
+        { type: 'praise', name: 'Sophie H.', stars: 5, text: 'Best Sunday roast in Sevenoaks. Yorkshire puddings were huge and came out piping hot.', reply: 'Appreciate that, Sophie! Our kitchen team takes huge pride in the Sunday roast — hope to see you back next weekend.' },
+        { type: 'draft', name: 'Tom B.', stars: 4, text: 'Lovely candlelit atmosphere and quick starters, mains took a tiny bit longer than ideal.', reply: 'Draft ready: Thanks for visiting, Tom! Glad you enjoyed the atmosphere and starters — we are tightening our mains pace on busy evenings.' },
+        { type: 'recovery', name: 'Priya N.', stars: 3, text: 'Food was tasty but it took three tries to get through on the phone to book a table.', reply: 'Thank you for flagging the phone delay, Priya. We are adding direct online booking right to our Google profile to make this easier.' },
+        { type: 'praise', name: 'Oliver K.', stars: 5, text: 'Celebrated our anniversary here. Staff remembered our dietary notes without needing a reminder.', reply: 'Happy anniversary, Oliver! Thrilled our team made the evening feel effortless — look forward to welcoming you both again.' },
+        { type: 'draft', name: 'Hannah M.', stars: 5, text: 'Great coffee and sourdough pastries on weekday mornings. Calm spot to work for an hour.', reply: 'Draft ready: Thank you, Hannah! Happy to hear our morning coffee and pastries hit the spot.' },
+        { type: 'recovery', name: 'Liam G.', stars: 1, text: 'Waited 40 minutes for a table we had reserved at 7:30 PM on Saturday.', reply: 'We owe you an apology, Liam — a 40-minute wait with a reservation is not acceptable. Please email us directly so we can address this personally.' }
+      ];
+      const actListEl = document.getElementById('activity-list');
+      function renderActivity(filter) {
+        const items = filter === 'all' ? activityData : activityData.filter(x => x.type === filter);
+        actListEl.innerHTML = items.map(item => {
+          const badge = item.type === 'praise'
+            ? '<span class="rounded-full bg-emeraldA/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-mint">Published · ' + item.stars + '★</span>'
+            : item.type === 'recovery'
+            ? '<span class="rounded-full bg-roseSoft/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-roseSoft">Recovery · ' + item.stars + '★</span>'
+            : '<span class="rounded-full bg-amberWarn/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amberWarn">Draft Ready · ' + item.stars + '★</span>';
+          return `
+            <div class="rounded-xl bg-obsidian/70 p-4 rd-border">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-white">${item.name}</span>
+                ${badge}
+              </div>
+              <p class="mt-1.5 text-xs italic text-slate-400">"${item.text}"</p>
+              <p class="mt-2 border-l-2 border-mint/40 pl-3 text-xs leading-relaxed text-slate-200">${item.reply}</p>
+            </div>`;
+        }).join('');
+      }
+      renderActivity('all');
+      document.querySelectorAll('.act-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.act-btn').forEach(b => {
+            b.className = 'act-btn rounded-lg bg-obsidian px-3 py-1.5 text-xs font-medium text-slate-300 rd-border hover:text-white';
+          });
+          btn.className = 'act-btn rounded-lg bg-emeraldA px-3 py-1.5 text-xs font-bold text-obsidian';
+          renderActivity(btn.getAttribute('data-act'));
+        });
+      });
+
+      // Locations: Add Demo Location
+      const addLocForm = document.getElementById('add-loc-form');
+      const locTbody = document.getElementById('locations-tbody');
+      const locCountEl = document.getElementById('loc-count');
+      document.getElementById('toggle-add-loc').addEventListener('click', () => addLocForm.classList.toggle('hidden'));
+      document.getElementById('cancel-add-loc').addEventListener('click', () => addLocForm.classList.add('hidden'));
+      addLocForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('new-loc-name').value.trim();
+        const rating = parseFloat(document.getElementById('new-loc-rating').value || '4.6').toFixed(1);
+        if (!name) return;
+        const tr = document.createElement('tr');
+        tr.className = 'panel-in';
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-semibold text-white">${name}</td>
+          <td class="px-4 py-3 font-mono text-amberWarn">${rating} ★</td>
+          <td class="px-4 py-3 font-mono text-mint">0%</td>
+          <td class="px-4 py-3"><span class="rounded-full bg-amberWarn/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amberWarn">Pending Invite</span></td>`;
+        locTbody.appendChild(tr);
+        locCountEl.textContent = String(locTbody.querySelectorAll('tr').length);
+        document.getElementById('new-loc-name').value = '';
+        addLocForm.classList.add('hidden');
+        showToast('Demo location added!');
+      });
+
+      // ROI Calculator
+      let roiPlanPrice = 49;
+      let roiPlanKey = 'growth';
+      const roiBill = document.getElementById('roi-bill');
+      const roiNew = document.getElementById('roi-new');
+      const roiUn = document.getElementById('roi-unanswered');
+
+      function updateROI() {
+        const bill = parseInt(roiBill.value, 10);
+        const newRev = parseInt(roiNew.value, 10);
+        const un = parseInt(roiUn.value, 10);
+        document.getElementById('roi-bill-val').textContent = '$' + bill;
+        document.getElementById('roi-new-val').textContent = newRev;
+        document.getElementById('roi-unanswered-val').textContent = un;
+        document.getElementById('roi-cost').textContent = '$' + roiPlanPrice + '/mo';
+        document.getElementById('roi-day-cost').textContent = '$' + (roiPlanPrice / 30).toFixed(2) + '/day';
+        document.getElementById('roi-hours').textContent = ((newRev * 4) / 60).toFixed(1) + ' hrs';
+        document.getElementById('roi-breakeven').textContent = (roiPlanPrice / bill).toFixed(1) + ' guests';
+        document.getElementById('roi-risk').textContent = '$' + (un * bill).toLocaleString();
+        const cta = document.getElementById('roi-cta-btn');
+        cta.setAttribute('data-plan', roiPlanKey);
+        const label = roiPlanKey.charAt(0).toUpperCase() + roiPlanKey.slice(1);
+        cta.textContent = `Start 7-Day Free Trial on ${label} — $0 Today`;
+      }
+      roiBill.addEventListener('input', updateROI);
+      roiNew.addEventListener('input', updateROI);
+      roiUn.addEventListener('input', updateROI);
+      document.querySelectorAll('.roi-plan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          roiPlanPrice = parseInt(btn.getAttribute('data-roi-plan'), 10);
+          roiPlanKey = btn.getAttribute('data-roi-key');
+          document.querySelectorAll('.roi-plan-btn').forEach(b => {
+            b.className = 'roi-plan-btn rounded-xl bg-obsidian py-2.5 font-bold text-slate-300 rd-border transition hover:text-white';
+          });
+          btn.className = 'roi-plan-btn rounded-xl bg-emeraldA py-2.5 font-bold text-obsidian transition';
+          updateROI();
+        });
+      });
+      updateROI();
+
+      // Pricing Toggle (Monthly / Annual)
+      let currentCycle = 'monthly';
+      const prices = {
+        starter: { m: 39, y: 390, save: 78 },
+        growth:  { m: 49, y: 490, save: 98 },
+        pro:     { m: 79, y: 790, save: 158 }
+      };
+      const billM = document.getElementById('bill-monthly');
+      const billA = document.getElementById('bill-annual');
+      // Annual plans are only offered once real annual checkout links exist,
+      // so the toggle never advertises a plan that cannot be bought.
+      const annualReady = ['starter', 'growth', 'pro'].every(k => {
+        const u = CHECKOUT_CONFIG.freemiusLinks.annual[k];
+        return u && u.startsWith('https://');
+      });
+      if (!annualReady) {
+        billA.style.display = 'none';
+        currentCycle = 'monthly';
+        const annualOpt = document.getElementById('tm-cycle-annual');
+        if (annualOpt) annualOpt.remove();
+      }
+      function setBillingCycle(cycle) {
+        if (cycle === 'annual' && !annualReady) cycle = 'monthly';
+        currentCycle = cycle;
+        if (cycle === 'monthly') {
+          billM.className = 'rounded-full bg-emeraldA px-4 py-1.5 text-xs font-bold text-obsidian transition sm:text-sm';
+          billA.className = 'flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium text-slate-300 transition hover:text-white sm:text-sm';
+        } else {
+          billA.className = 'flex items-center gap-1.5 rounded-full bg-emeraldA px-4 py-1.5 text-xs font-bold text-obsidian transition sm:text-sm';
+          billM.className = 'rounded-full px-4 py-1.5 text-xs font-medium text-slate-300 transition hover:text-white sm:text-sm';
+        }
+        Object.keys(prices).forEach(k => {
+          const p = prices[k];
+          const el = document.getElementById('price-' + k);
+          const sub = document.getElementById('sub-' + k);
+          if (cycle === 'monthly') {
+            el.textContent = '$' + p.m;
+            sub.textContent = `$${(p.m / 30).toFixed(2)}/day`;
+          } else {
+            el.textContent = '$' + (p.y / 12).toFixed(2);
+            sub.textContent = `$${p.y}/yr · Save $${p.save}`;
+          }
+        });
+      }
+      billM.addEventListener('click', () => setBillingCycle('monthly'));
+      billA.addEventListener('click', () => setBillingCycle('annual'));
+
+      // 2-Step No-Card Trial Modal
+      const trialModal = document.getElementById('trial-modal');
+      const tmStep1 = document.getElementById('tm-step1');
+      const tmStep2 = document.getElementById('tm-step2');
+
+      function openTrialModal(planKey) {
+        const key = planKey || 'growth';
+        const url = CHECKOUT_CONFIG.freemiusLinks[currentCycle][key];
+        if (url && url.startsWith('https://')) {
+          window.location.href = url;
+          return;
+        }
+        document.getElementById('tm-plan').value = key;
+        document.getElementById('tm-cycle').value = currentCycle;
+        tmStep1.classList.remove('hidden');
+        tmStep2.classList.add('hidden');
+        trialModal.classList.remove('hidden');
+        trialModal.classList.add('flex');
+      }
+      document.querySelectorAll('.open-trial-btn').forEach(btn => {
+        btn.addEventListener('click', () => openTrialModal(btn.getAttribute('data-plan')));
+      });
+
+      const closeTrial = () => {
+        trialModal.classList.add('hidden');
+        trialModal.classList.remove('flex');
+      };
+      document.getElementById('tm-close').addEventListener('click', closeTrial);
+      trialModal.addEventListener('click', e => { if (e.target === trialModal) closeTrial(); });
+
+      tmStep1.addEventListener('submit', e => {
+        e.preventDefault();
+        const biz = document.getElementById('tm-business').value.trim() || 'your business';
+        document.getElementById('tm-confirm-biz').textContent = biz;
+        tmStep1.classList.add('hidden');
+        tmStep2.classList.remove('hidden');
+      });
+      document.getElementById('tm-back').addEventListener('click', () => {
+        tmStep2.classList.add('hidden');
+        tmStep1.classList.remove('hidden');
+      });
+      document.getElementById('tm-finish').addEventListener('click', () => {
+        if (!document.getElementById('tm-confirm-check').checked) {
+          showToast('Please confirm the Manager invite checkbox first.');
+          return;
+        }
+        closeTrial();
+        showToast('Trial reserved! Send your Manager invite to begin.');
+      });
+
+      // Customer Portal Modal
+      const portalModal = document.getElementById('portal-modal');
+      function openPortal() {
+        if (CHECKOUT_CONFIG.customerPortalUrl && CHECKOUT_CONFIG.customerPortalUrl.startsWith('https://')) {
+          window.location.href = CHECKOUT_CONFIG.customerPortalUrl;
+          return;
+        }
+        portalModal.classList.remove('hidden');
+        portalModal.classList.add('flex');
+      }
+      ['open-portal-nav', 'open-portal-mobile', 'open-portal-footer'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openPortal);
+      });
+      const closePortal = () => {
+        portalModal.classList.add('hidden');
+        portalModal.classList.remove('flex');
+      };
+      document.getElementById('pm-close').addEventListener('click', closePortal);
+      portalModal.addEventListener('click', e => { if (e.target === portalModal) closePortal(); });
+      document.getElementById('portal-form').addEventListener('submit', e => {
+        e.preventDefault();
+        closePortal();
+        showToast('Preview: 6-digit login code sent!');
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.getAttribute('data-open') === 'true';
+          document.querySelectorAll('.faq-item').forEach(i => {
+            i.setAttribute('data-open', 'false');
+            i.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Legal Modals
+      const legalModal = document.getElementById('legal-modal');
+      const legalDocs = {
+        privacy: {
+          title: 'Privacy Policy',
+          html: '<p>Reply Desk processes only the business profile details and review text needed to draft and publish authorized replies and monthly insight reports.</p><p>Payments, billing and taxes are handled by Freemius as Merchant of Record (collecting name, email and billing details to process orders). We never request your Google password and never sell or share client data. Email <span class="text-mint">' + CHECKOUT_CONFIG.supportEmail + '</span> for data deletion requests.</p>'
+        },
+        terms: {
+          title: 'Terms of Service',
+          html: '<p>Reply Desk operates on a recurring monthly or annual subscription after your optional 7-day no-card free trial. Billing is handled by our Merchant of Record (Freemius), including applicable global taxes.</p><p>You retain full Primary Ownership of your Google Business Profile at all times.</p>'
+        },
+        cancel: {
+          title: 'Cancellation & Refund Policy',
+          html: '<p>No card is required for the 7-day trial — if you do not subscribe, access pauses automatically with $0 charged.</p><p>Active subscribers can cancel in 1 click inside the Customer Portal to stop renewal at period end, and can revoke Manager access anytime inside Google Business Profile.</p>'
+        },
+        review: {
+          title: 'Review Policy',
+          html: '<p>Replies follow Google Business Profile policies: no promotional links, no discounts or incentives, and no private customer details (order numbers, addresses, phone numbers, or health information).</p><p>1–3 star reviews receive calm, offline-resolution responses. Sensitive disputes are flagged for owner review.</p>'
+        }
+      };
+      document.querySelectorAll('.legal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const doc = legalDocs[btn.getAttribute('data-legal')];
+          document.getElementById('lm-title').textContent = doc.title;
+          document.getElementById('lm-body').innerHTML = doc.html;
+          legalModal.classList.remove('hidden');
+          legalModal.classList.add('flex');
+        });
+      });
+      const closeLegal = () => {
+        legalModal.classList.add('hidden');
+        legalModal.classList.remove('flex');
+      };
+      document.getElementById('lm-close').addEventListener('click', closeLegal);
+      legalModal.addEventListener('click', e => { if (e.target === legalModal) closeLegal(); });
+
+      // Escape key closes any open modal
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeTrial();
+          closePortal();
+          closeLegal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
